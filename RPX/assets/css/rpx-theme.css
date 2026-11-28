@@ -38,6 +38,27 @@
   .rpx-x { color: #C2410C !important; }                   /* paper rpxX */
 }
 
+/* Gradient wordmark: one continuous sweep through the same triad, matching
+   the RPX logotype in Fig. 1. The per-letter colours above stay as the
+   fallback (forced-colours mode, or browsers without background-clip:text). */
+@supports ((-webkit-background-clip: text) or (background-clip: text)) {
+  .rpx-wordmark {
+    --rpx-g1: #7b83f7; --rpx-g2: #ec4899; --rpx-g3: #ea580c;   /* dark-mode lifts */
+    background: linear-gradient(90deg, var(--rpx-g1) 0%, var(--rpx-g2) 52%, var(--rpx-g3) 100%);
+    -webkit-background-clip: text;
+            background-clip: text;
+    -webkit-text-fill-color: transparent;
+    padding-right: 0.04em;                                     /* keep the X's edge inside the clip */
+  }
+  .rpx-wordmark .rpx-r, .rpx-wordmark .rpx-p, .rpx-wordmark .rpx-x { -webkit-text-fill-color: transparent; }
+  @media (prefers-color-scheme: light) {
+    .rpx-wordmark { --rpx-g1: #4F46E5; --rpx-g2: #DB2777; --rpx-g3: #C2410C; }  /* paper triad */
+  }
+}
+@media (forced-colors: active) {
+  .rpx-wordmark, .rpx-wordmark span { background: none; -webkit-text-fill-color: currentColor; }
+}
+
 
 /* ── 02  Author meta line ───────────────────────────────────────────────── */
 .author-meta-info { padding-top: 10px; }

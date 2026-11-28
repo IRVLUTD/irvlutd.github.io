@@ -5,7 +5,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta id="meta-desc" name="description"
-    content="RPX is a benchmark of 100 real scenes with 70 everyday objects, recorded before, during, and after manipulation. 49 pretrained models and 65 zero-shot evaluations across 6 tasks reveal that manipulation breaks perception: near-range video-depth error grows 2.0-4.4x, every tracker falls to a phase robustness of 0.21-0.55 through Interaction, and the best in-context grounding reaches only 21.5% Acc@0.5.">
+    content="RPX is a benchmark of 100 real scenes captured before, during, and after manipulation, with ground truth shared across six perception tasks. Across 49 models and 65 zero-shot evaluations, phase effects concentrate at Interaction, the highest-quality model is usually not the most phase-robust, and no evaluation reaches both quality and robustness thresholds.">
   <meta id="meta-author" name="author"
     content="Jishnu Jaykumar P, Itay Kadosh, Narendhiran Vijayakumar, Srinanditha Kamath, Sai Haneesh Allu, Govind Tyagi Rangappa, Animesh Maheshwari, Jikai Wang, Yu Xiang">
   <meta id="meta-keywords" name="keywords"
@@ -58,7 +58,7 @@
   <meta property="og:locale"      content="en_US">
   <meta property="og:site_name"   content="RPX — IRVL · UT Dallas">
   <meta property="og:title"       content="RPX — Same Scene, Different Story — Evaluating Robot Perception Across Scene Phases">
-  <meta property="og:description" content="49 models, 6 tasks, 100 scenes before/during/after manipulation. Near-range video-depth error grows 2.0-4.4x, and no evaluation is both phase-robust and accurate.">
+  <meta property="og:description" content="Why robots need RPX: perception models are chosen on separate, static benchmarks, but robots change the scenes they see. 100 scenes, 6 tasks, 49 models; no evaluation is both high-quality and phase-robust.">
   <meta property="og:url"         content="https://irvlutd.github.io/RPX/">
   <meta property="og:type"        content="article">
   <meta property="og:image"       content="https://irvlutd.github.io/RPX/assets/images/rpx-hero-social.jpg">
@@ -79,7 +79,7 @@
   <meta name="twitter:site"        content="@utdallas">
   <meta name="twitter:creator"     content="@JishnuJPadal">
   <meta name="twitter:title"       content="RPX — Same Scene, Different Story — Evaluating Robot Perception Across Scene Phases">
-  <meta name="twitter:description" content="49 models, 6 tasks, 100 scenes. Manipulation breaks perception — depth, tracking, grounding all degrade.">
+  <meta name="twitter:description" content="49 models, 6 tasks, 100 scenes captured before, during and after manipulation. Phase effects concentrate at Interaction; no evaluation is both high-quality and phase-robust.">
   <meta name="twitter:image"       content="https://irvlutd.github.io/RPX/assets/images/rpx-hero-social.jpg">
   <meta name="twitter:image:alt"   content="RPX benchmark overview figure.">
 
@@ -124,6 +124,28 @@
       "width": 1200,
       "height": 696
     },
+    "funder": [
+      {
+        "@type": "Organization",
+        "name": "National Science Foundation",
+        "alternateName": "NSF",
+        "url": "https://www.nsf.gov"
+      },
+      {
+        "@type": "Organization",
+        "name": "NVIDIA",
+        "url": "https://www.nvidia.com"
+      }
+    ],
+    "funding": {
+      "@type": "Grant",
+      "identifier": "2520553",
+      "funder": {
+        "@type": "Organization",
+        "name": "National Science Foundation",
+        "alternateName": "NSF"
+      }
+    },
     "sameAs": [
       "https://github.com/IRVLUTD/RPX",
       "https://huggingface.co/datasets/IRVLUTD/RPX",
@@ -153,12 +175,34 @@
     "@type": "Dataset",
     "@id": "https://irvlutd.github.io/RPX/#dataset",
     "name": "RPX",
-    "description": "100 real scenes with 70 everyday objects captured on robot-grade sensors before (Clutter), during (Interaction) and after (Clean) manipulation, plus a concurrent egocentric stream. ~133K annotated frames.",
+    "description": "100 real scenes with 70 everyday objects captured with commodity RGB-D sensors before (Clutter), during (Interaction) and after (Clean) manipulation, plus a concurrent egocentric stream. ~133K annotated frames.",
     "url": "https://huggingface.co/datasets/IRVLUTD/RPX",
     "sameAs": "https://huggingface.co/datasets/IRVLUTD/RPX",
     "license": "https://opensource.org/licenses/MIT",
     "creator": {"@type": "Organization", "name": "Intelligent Robotics and Vision Lab, The University of Texas at Dallas"},
     "keywords": "robot perception; RGB-D; benchmark; depth estimation; multi-object tracking; visual grounding",
+    "funder": [
+      {
+        "@type": "Organization",
+        "name": "National Science Foundation",
+        "alternateName": "NSF",
+        "url": "https://www.nsf.gov"
+      },
+      {
+        "@type": "Organization",
+        "name": "NVIDIA",
+        "url": "https://www.nvidia.com"
+      }
+    ],
+    "funding": {
+      "@type": "Grant",
+      "identifier": "2520553",
+      "funder": {
+        "@type": "Organization",
+        "name": "National Science Foundation",
+        "alternateName": "NSF"
+      }
+    },
     "distribution": {
       "@type": "DataDownload",
       "contentUrl": "https://huggingface.co/datasets/IRVLUTD/RPX",
@@ -205,6 +249,7 @@
   </script>
 
   <link href="https://fonts.googleapis.com/css?family=Google+Sans|Noto+Sans|Castoro" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Google+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -224,6 +269,241 @@
   <link rel="icon" type="image/svg+xml" href="./assets/images/rpx-mark.svg">
   <link rel="alternate icon" type="image/png" sizes="32x32" href="./assets/images/favicon-32.png">
   <link rel="apple-touch-icon" sizes="180x180" href="./assets/images/apple-touch-icon.png">
+<style id="vz-style">
+  #results{--vz-pos:#60a5fa;--vz-neg:#fb923c;--vz-q:#e8b84a;--vz-mute:rgba(255,255,255,.2);--vz-gridc:rgba(255,255,255,.08);--vz-ink:rgba(255,255,255,.6);--vz-ink2:rgba(255,255,255,.88);--vz-plot:rgba(255,255,255,.03)}
+  @media (prefers-color-scheme: light){#results{--vz-pos:#1d4ed8;--vz-neg:#c2410c;--vz-q:#a07a10;--vz-mute:rgba(0,0,0,.13);--vz-gridc:rgba(0,0,0,.07);--vz-ink:rgba(0,0,0,.55);--vz-ink2:rgba(0,0,0,.84);--vz-plot:rgba(0,0,0,.02)}}
+  #results .vz-hero{display:flex;align-items:center;justify-content:center;gap:1.3rem;margin:1.5rem auto .9rem;max-width:720px}
+  #results .vz-big{flex:none;font-family:var(--font-display);font-size:5rem;line-height:.9;font-weight:700;color:var(--accent-primary);white-space:nowrap}
+  #results .vz-big span{font-size:1.35rem;color:var(--text-soft);margin-left:.4rem;font-weight:600}
+  #results .vz-hero-text{font-size:1.12rem;color:var(--vz-ink2);line-height:1.45;margin:0}
+  #results .vz-minis{display:grid;grid-template-columns:repeat(3,1fr);gap:.7rem}
+  #results .vz-mini{margin:0;background:var(--glass-bg);border:1px solid var(--glass-border);border-radius:12px;padding:.55rem .6rem .3rem}
+  #results .vz-mini figcaption{display:flex;justify-content:space-between;align-items:baseline;font-size:.86rem;color:var(--vz-ink2);padding:0 .2rem .15rem}
+  #results .vz-mini figcaption span{font-size:.74rem;color:var(--text-soft)}
+  #results .vz-minicap{font-size:.86rem;color:var(--text-soft);text-align:center;margin:.6rem auto 0;max-width:640px}
+  #results .vz-gzk{background:color-mix(in srgb,var(--vz-q) 25%,transparent);padding:0 .3rem;border-radius:3px;color:var(--vz-ink2)}
+  #results .vz-key{display:flex;justify-content:center;gap:1.4rem;margin:2.2rem 0 .2rem;font-size:.84rem;color:var(--text-soft)}
+  #results .vz-key i{display:inline-block;width:.7rem;height:.7rem;border-radius:50%;margin-right:.35rem;vertical-align:-.05rem}
+  #results .k-neg{background:var(--vz-neg)} #results .k-pos{background:var(--vz-pos)} #results .k-q{background:var(--vz-q)}
+  #results .vz-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-top:.8rem}
+  #results .vz-card{background:var(--glass-bg);border:1px solid var(--glass-border);border-radius:14px;padding:1.15rem 1.25rem 1rem;display:flex;flex-direction:column}
+  #results .vz-card.is-wide{grid-column:1/-1}
+  #results .vz-head{margin:0 0 .5rem !important;font-weight:500;font-size:1.02rem;line-height:1.3;color:var(--vz-ink2)}
+  #results .vz-stat{display:block;font-family:var(--font-display);font-size:2.1rem;font-weight:700;line-height:1.1;color:var(--accent-primary)}
+  #results .vz-chart{flex:1;display:flex;align-items:center;justify-content:center;padding:.3rem 0}
+  #results .vz-take{font-size:.9rem;line-height:1.5;color:var(--text-soft);margin:.5rem 0 0}
+  #results .vz-take b{color:var(--vz-ink2)}
+  #results svg.vz{width:100%;height:auto;display:block;overflow:visible}
+  #results .vz-card svg.vz{max-width:440px}
+  #results .vz text{font-family:inherit}
+  #results .vz-tick{font-size:11px;fill:var(--vz-ink)}
+  #results .vz-lab{font-size:12.5px;fill:var(--vz-ink2);font-weight:500}
+  #results .vz-val{font-size:12px;fill:var(--vz-ink2);font-weight:600}
+  #results .vz .vz-gridl{stroke:var(--vz-gridc)}
+  #results .vz .vz-axis{stroke:var(--vz-ink);opacity:.6}
+  #results .vz .vz-thr{stroke:var(--vz-q);stroke-width:1.2;stroke-dasharray:3 3}
+  #results .vz-plot{fill:var(--vz-plot);stroke:var(--vz-gridc)}
+  #results .vz-gz{fill:var(--vz-q);opacity:.2}
+  #results .vz-gzn{font-size:15px;font-weight:700;fill:var(--vz-q)}
+  #results .vz-pt{fill:var(--vz-ink2);stroke:var(--glass-bg);stroke-width:1}
+  #results .vz-pt-bg{fill:var(--vz-mute)}
+  #results .vz-dot-pos{fill:var(--vz-pos)} #results .vz-dot-neg{fill:var(--vz-neg)}
+  #results .vz-band-pos{fill:var(--vz-pos);opacity:.13} #results .vz-band-neg{fill:var(--vz-neg);opacity:.13}
+  #results .vz-bar-pos{fill:var(--vz-pos)} #results .vz-bar-neg{fill:var(--vz-neg)} #results .vz-bar-mute{fill:var(--vz-mute)}
+  #results .vz-arrow{stroke:var(--vz-ink);stroke-width:1.5} #results .vz-arrowhead{fill:var(--vz-ink)}
+  #results .vz-leads{width:100%;font-size:.84rem}
+  #results .vz-lead{display:grid;grid-template-columns:6.4rem minmax(0,1fr) 1rem minmax(0,1fr);align-items:center;gap:.4rem;padding:.24rem 0;border-top:1px solid var(--vz-gridc)}
+  #results .vz-leadhead{border-top:0;font-size:.74rem;color:var(--text-soft)}
+  #results .vz-tn{color:var(--text-soft);font-size:.8rem}
+  #results .vz-chip{border-radius:6px;padding:.14rem .4rem;font-size:.78rem;color:var(--vz-ink2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  #results .vz-chip em{font-style:normal;opacity:.7;margin-left:.15rem}
+  #results .vz-chip.q{background:color-mix(in srgb,var(--vz-q) 20%,transparent)}
+  #results .vz-chip.r{background:color-mix(in srgb,var(--vz-pos) 16%,transparent)}
+  #results .vz-ne{text-align:center;color:var(--vz-neg);font-weight:700}
+  #results .vz-lead.is-same .vz-ne{color:var(--vz-pos)}
+  #results .vz-bars{width:100%;max-width:720px}
+  #results .vz-br{display:grid;grid-template-columns:9.5rem 1fr 7.2rem;align-items:center;gap:.6rem;padding:.13rem 0;font-size:.84rem}
+  #results .vz-br .nm{text-align:right;color:var(--vz-ink2);white-space:nowrap}
+  #results .vz-br .trk{position:relative;height:.72rem}
+  #results .vz-br .trk i{position:absolute;left:0;top:0;bottom:0;border-radius:3px}
+  #results .vz-br .trk .v{background:var(--vz-mute)} #results .vz-br .trk .q{background:var(--vz-q)}
+  #results .vz-br .val{font-variant-numeric:tabular-nums;color:var(--vz-ink2)}
+  #results .vz-br .val s{text-decoration:none;color:var(--text-soft);font-size:.78rem}
+  #results .vz-brhead{font-size:.74rem;color:var(--text-soft);padding-bottom:.3rem}
+  #results .vz-brhead .val{color:var(--text-soft)}
+  #results .trk-key i{display:inline-block;width:.65rem;height:.65rem;border-radius:2px;margin:0 .3rem 0 .1rem;vertical-align:-.05rem}
+  #results .trk-key .kq{background:var(--vz-q)} #results .trk-key .kv{background:var(--vz-mute);margin-left:.8rem}
+  #results .vz-takeaways{display:grid;grid-template-columns:repeat(2,1fr);gap:.8rem;margin-top:1.4rem}
+  #results .vz-takeaways>div{background:var(--glass-bg);border:1px solid var(--glass-border);border-radius:12px;padding:.8rem .9rem;font-size:.92rem;color:var(--vz-ink2);display:flex;gap:.6rem;align-items:flex-start}
+  #results .vz-takeaways>div>span:last-child{flex:1;line-height:1.45}
+  #results .vz-n{flex:none;width:1.5rem;height:1.5rem;border-radius:50%;background:var(--accent-primary);color:#111;font-weight:700;font-size:.8rem;display:inline-flex;align-items:center;justify-content:center}
+  #results .vz-future{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:.4rem .8rem;margin-top:1.1rem;padding:.7rem 1rem;border:1px dashed var(--glass-border-strong,var(--glass-border));border-radius:12px;font-size:.9rem;color:var(--text-soft)}
+  #results .vz-fw-tag{font-family:var(--font-mono,monospace);font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;color:var(--text-soft);border:1px solid var(--glass-border);border-radius:999px;padding:.1rem .55rem}
+  #results .vz-q{font-size:.86rem;font-style:italic;color:var(--text-soft);margin:0 0 .3rem !important;padding-left:1.35rem;position:relative}
+  #results .vz-q::before{content:"Q";position:absolute;left:0;top:.05rem;font-style:normal;font-family:var(--font-mono,monospace);font-size:.68rem;font-weight:700;color:var(--accent-primary);border:1px solid currentColor;border-radius:4px;padding:0 .22rem;line-height:1.35}
+  #results .vz-q-hero{text-align:center;padding-left:0;margin:1.4rem 0 -.6rem !important;font-size:1rem}
+  #results .vz-q-hero::before{position:static;margin-right:.45rem}
+  #results .vz-ans{color:var(--accent-primary);font-weight:700}
+  #results .vz-claim b{color:var(--accent-primary);font-weight:700}
+  #results .vz-grid{display:block;margin-top:.4rem}
+  #results .vz-row{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:1.6rem;align-items:center;padding:1.6rem 0;border-top:1px solid var(--glass-border-strong,var(--glass-border))}
+  #results .vz-row:first-child{border-top:0}
+  #results .vz-row.is-wide{grid-template-columns:1fr}
+  #results .vz-row .vz-chart{justify-content:center}
+  #results .vz-row .vz-take{margin-top:.6rem}
+  #results .vz-qn{display:inline-block;font-style:normal;font-family:var(--font-mono,monospace);font-size:.7rem;font-weight:700;color:var(--accent-primary);border:1px solid currentColor;border-radius:4px;padding:0 .3rem;margin-right:.5rem;line-height:1.4;vertical-align:.08rem}
+  #results .vz-q{padding-left:0 !important}
+  #results .vz-q::before{content:none !important}
+  #results .vz-hr{border:0;height:1px;background:var(--glass-border-strong,var(--glass-border));margin:2rem 0 0}
+  #results .vz-head{font-size:1.08rem}
+  #results .vz-row svg.vz{max-width:460px;margin:0 auto}
+  #results .vz text{font-variant-numeric:tabular-nums}
+  #results .vz-dot-pos,#results .vz-dot-neg{stroke:var(--bg-dark);stroke-width:1.25}
+  #results .vz-pt{stroke:var(--bg-card);stroke-width:1.5;opacity:.9}
+  #results .vz-gz{fill:var(--vz-q);opacity:.16;stroke:var(--vz-q);stroke-opacity:.7;stroke-width:1}
+  #results .vz-band-pos,#results .vz-band-neg{opacity:.12}
+  #results .vz-gridl{stroke-dasharray:2 3}
+  #results .vz-bar-pos,#results .vz-bar-neg{transition:opacity .15s}
+  #results .vz-br .trk .t90{position:absolute;left:90%;top:-3px;bottom:-3px;border-left:1.5px dashed var(--vz-ink);opacity:.55}
+  #results .trk-key .k90{display:inline-block;width:0;height:.8rem;border-left:1.5px dashed var(--vz-ink);margin:0 .35rem 0 .8rem;vertical-align:-.12rem;background:none}
+  #results .vz-br .val{font-variant-numeric:tabular-nums}
+  #results .vz-leads{font-variant-numeric:tabular-nums}
+  #results .vz-fig{margin:0;background:var(--glass-bg);border:1px solid var(--glass-border);border-radius:14px;padding:.85rem 1rem .9rem;box-shadow:0 1px 0 rgba(255,255,255,.04) inset,0 8px 24px -18px rgba(0,0,0,.35);position:relative;overflow:visible}
+  #results .vz-fig::before{content:"";position:absolute;left:14px;right:14px;top:0;height:2px;border-radius:0 0 2px 2px;background:linear-gradient(90deg,transparent,var(--accent-primary),transparent);opacity:.55}
+  #results .vz-figcap{font-family:var(--font-mono,monospace);font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;color:var(--accent-primary);margin:0 0 .5rem;text-align:left}
+  #results .vz-row .vz-fig .vz-chart{padding:0}
+  #results .vz-row.is-wide .vz-fig{padding:1rem 1.2rem}
+  #results .vz-key{display:flex;align-items:center;justify-content:center;gap:.5rem;flex-wrap:wrap;margin:1.6rem auto .3rem !important}
+  #results .vz-key>span{display:inline-flex;align-items:center;background:var(--glass-bg);border:1px solid var(--glass-border);border-radius:999px;padding:.2rem .7rem;font-size:.8rem}
+  #results .vz-key>span.vz-key-lab{background:none;border:0;font-family:var(--font-mono,monospace);font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;color:var(--text-soft);padding:0 .2rem}
+  #results .vz-row .vz-q,#results .vz-q-hero{font-family:var(--font-display);font-style:normal;font-size:1.15rem;font-weight:600;line-height:1.35;color:var(--vz-ink2);margin:0 0 .45rem !important}
+  #results .vz-row .vz-stat{font-size:1.45rem;line-height:1.2;margin-bottom:.15rem}
+  #results .vz-qn{vertical-align:.12rem}
+  /* Q/A typographic system: hanging tags, matched line sizes */
+  #results .vz-qa{display:grid;grid-template-columns:2.25rem minmax(0,1fr);column-gap:.75rem;align-content:start}
+  #results .vz-qa>.vz-claim,#results .vz-qa>.vz-take{grid-column:2}
+  #results .vz-tag{display:inline-flex;align-items:center;justify-content:center;height:1.45rem;min-width:2.25rem;padding:0 .3rem;border-radius:7px;font-family:var(--font-mono,monospace);font-size:.68rem;font-weight:700;letter-spacing:.06em;color:var(--accent-primary);border:1.5px solid color-mix(in srgb,var(--accent-primary) 70%,transparent) !important;border-bottom-width:1.5px !important;background:color-mix(in srgb,var(--accent-primary) 6%,transparent);line-height:1;box-sizing:border-box}
+  #results .vz-tag.is-a{background:var(--accent-primary);border-color:var(--accent-primary) !important;color:var(--bg-dark)}
+  #results .vz-qa>.vz-tag{margin-top:.1rem}
+  #results .vz-qq{margin:0 !important;font-family:var(--font-display);font-size:1.2rem;font-weight:600;line-height:1.38;letter-spacing:-.005em;color:var(--text-main)}
+  #results .vz-aa{margin:.55rem 0 0 !important;font-family:var(--font-display);font-size:1.2rem;font-weight:700;line-height:1.38;color:var(--accent-primary)}
+  #results .vz-qa>.vz-tag.is-a{margin-top:.65rem}
+  #results .vz-qa>.vz-claim{display:block;margin:.35rem 0 0;font-size:1rem;line-height:1.55;color:var(--vz-ink2);font-weight:400}
+  #results .vz-qa>.vz-take{margin:.75rem 0 0;padding-top:.65rem;border-top:1px solid var(--glass-border);font-size:.88rem;line-height:1.55;color:var(--text-soft)}
+  #results .vz-q-hero{display:flex;align-items:center;justify-content:center;gap:.7rem;font-family:var(--font-display);font-style:normal;font-size:1.2rem;font-weight:600;color:var(--text-main);padding:0 !important;margin:1.4rem 0 -.4rem !important}
+  #results .vz-q-hero::before{content:none !important}
+  #results .vz-hero-text .vz-tag{margin-right:.55rem;vertical-align:.12rem}
+  @media (max-width:768px){
+    #results .vz-qa{grid-template-columns:2rem minmax(0,1fr);column-gap:.6rem}
+    #results .vz-tag{min-width:2rem;height:1.35rem;font-size:.64rem}
+    #results .vz-qq,#results .vz-aa{font-size:1.1rem}
+    #results .vz-q-hero{font-size:1.08rem;flex-direction:column;gap:.45rem;text-align:center}
+  }
+  @media (max-width:768px){
+    #results .vz-row{grid-template-columns:1fr;gap:.8rem}
+    #results .vz-grid,#results .vz-takeaways{grid-template-columns:1fr}
+    #results .vz-minis{grid-template-columns:1fr 1fr;gap:.5rem}
+    #results .vz-hero{flex-direction:column;text-align:center;gap:.5rem}
+    #results .vz-big{font-size:4rem}
+    #results .vz-lead{grid-template-columns:minmax(0,1fr) 1rem minmax(0,1fr);row-gap:.15rem} #results .vz-lead .vz-tn{grid-column:1/-1;font-size:.72rem} #results .vz-leadhead .vz-tn{display:none}
+    #results .vz-br{grid-template-columns:7.4rem 1fr 4.2rem;gap:.45rem;font-size:.78rem} #results .vz-br .val s{display:none}
+    #results .vz-key{gap:.9rem;flex-wrap:wrap}
+    #results .vz-tick{font-size:13px} #results .vz-lab{font-size:13.5px} #results .vz-val{font-size:13.5px}
+    #results .vz-mini .vz-tick{font-size:12px}
+    #results .vz-chip{white-space:normal;line-height:1.25}
+    #results .vz-brhead .trk-key{grid-column:1/-1;text-align:center} #results .vz-brhead .nm,#results .vz-brhead .val{display:none}
+    #results .vz-mini figcaption{font-size:.8rem}
+  }
+</style>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<style id="story-style">
+  #why .bridge{text-align:center;font-size:1.15rem;margin:1.5rem auto 0;max-width:680px;color:var(--text-main,inherit)}
+  .phase-flow{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:.5rem;margin:1.2rem 0 1.4rem}
+  .pf{display:flex;flex-direction:column;align-items:center;background:var(--glass-bg);border:1px solid var(--glass-border);border-radius:12px;padding:.55rem .9rem;min-width:7.2rem;position:relative}
+  .pf i{width:100%;height:4px;border-radius:2px;background:var(--c);margin-bottom:.45rem}
+  .pf b{font-weight:600;font-size:.98rem}
+  .pf span{font-size:.78rem;color:var(--text-soft)}
+  .pf-ego{border-style:dashed}
+  .pf-arr,.pf-plus{color:var(--text-soft);font-size:1.2rem}
+  .task-row-head{text-align:center;font-size:.86rem;color:var(--text-soft);margin:1.6rem 0 .6rem}
+  .task-row{display:grid;grid-template-columns:repeat(6,1fr);gap:.5rem}
+  .tchip{display:flex;flex-direction:column;align-items:center;text-align:center;background:var(--glass-bg);border:1px solid var(--glass-border);border-radius:10px;padding:.55rem .3rem;font-size:.88rem;font-weight:500}
+  .tchip em{font-style:normal;font-family:var(--font-mono,monospace);font-size:.72rem;color:var(--accent-primary);font-weight:700}
+  .tchip small{font-size:.74rem;color:var(--text-soft);font-weight:400}
+  .two-num{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin:1.2rem 0 1.4rem}
+  .two-num>div{background:var(--glass-bg);border:1px solid var(--glass-border);border-radius:14px;padding:1rem 1.2rem;display:grid;grid-template-columns:auto 1fr;column-gap:1rem;align-items:start}
+  .tn-sym{grid-row:span 2;font-family:var(--font-display);font-size:2.4rem;line-height:1;color:var(--accent-primary);font-weight:700}
+  .two-num b{font-weight:600}
+  .two-num>div>span:last-child{font-size:.9rem;color:var(--text-soft);line-height:1.45}
+  .ext-note{text-align:center;font-size:.88rem;color:var(--text-soft);margin:1rem auto 0;max-width:680px}
+  .abs-details{margin:1rem auto 0;max-width:820px;background:var(--glass-bg);border:1px solid var(--glass-border);border-radius:12px;padding:.7rem 1rem}
+  .abs-details summary{cursor:pointer;font-weight:500;color:var(--accent-primary)}
+  .abs-details p{margin:.7rem 0 0;text-align:justify}
+  @media (max-width:768px){.task-row{grid-template-columns:repeat(2,1fr)}.two-num{grid-template-columns:1fr}.pf{min-width:0;padding:.5rem .7rem}.pf-ego span{max-width:7rem;text-align:center}}
+</style>
+<style id="polish-style">
+  .results-sub,.section-lede,.fig-caption,#why .bridge,.ext-note,.vz-hero-text,.vz-minicap,h1,h2,.vz-head{text-wrap:balance}
+  .vz-take,.pipeline .step p{text-wrap:pretty}
+  #why{padding-top:3.5rem}
+  #why .bridge{font-size:1.2rem;max-width:760px}
+  section.section{scroll-margin-top:1rem}
+  #results .vz-pt{opacity:.85}
+  #benchmark .clap-video-wrap{margin-top:.4rem}
+  .close-band{display:grid;grid-template-columns:1fr 1.25fr 1fr;gap:0;background:var(--glass-bg);border:1px solid var(--glass-border);border-radius:16px;overflow:hidden}
+  .cb-col{padding:1.2rem 1.4rem;border-left:1px solid var(--glass-border)}
+  .cb-col:first-child{border-left:0}
+  .cb-head{font-family:var(--font-mono,monospace);font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--accent-primary);margin:0 0 .55rem !important}
+  .cb-head i,.cb-head svg{margin-right:.5rem}
+  .cb-main{font-weight:500;margin:0 0 .25rem !important}
+  .cb-sub{font-size:.86rem;color:var(--text-soft);margin:0 !important}
+  .cb-sub-inline{display:block;font-weight:400;font-size:.86rem;color:var(--text-soft)}
+  .cb-id{font-family:var(--font-mono,monospace);font-size:.78rem;font-weight:400;color:var(--accent-primary);margin-left:.35rem}
+  .cb-mail{display:flex;flex-direction:column;gap:.1rem;margin:0 !important;font-family:var(--font-mono,monospace);font-size:.78rem}
+  @media (max-width:768px){.close-band{grid-template-columns:1fr}.cb-col{border-left:0;border-top:1px solid var(--glass-border)}.cb-col:first-child{border-top:0}}
+  .affil-inline{display:inline-flex;flex-wrap:wrap;justify-content:center;gap:.15rem .8rem;white-space:normal;max-width:100%}
+  @media (max-width:520px){.cp-volume,.cp-back,.cp-fwd{display:none !important}}
+  .affil-item{white-space:nowrap}
+  .two-num i{font-style:normal;display:block;margin-top:.25rem;font-size:.82rem;color:var(--accent-primary)}
+  #tldr{padding-top:1.2rem;padding-bottom:0}
+  .tldr-box{max-width:860px;margin:0 auto;background:var(--glass-bg);border:1px solid var(--glass-border);border-left:3px solid var(--accent-primary);border-radius:0 14px 14px 0;padding:1rem 1.3rem}
+  .tldr-tag{font-family:var(--font-mono,monospace);font-size:.74rem;letter-spacing:.18em;color:var(--accent-primary);font-weight:700;margin:0 0 .35rem !important}
+  .tldr-text{font-size:1.08rem;line-height:1.55;margin:0 !important;text-wrap:pretty}
+  .tldr-box .abs-details{margin:.8rem 0 0;max-width:none;background:transparent;border:0;border-top:1px solid var(--glass-border);border-radius:0;padding:.6rem 0 0}
+  .tldr-box .abs-details summary{font-size:.9rem}
+  @media (max-width:768px){.abs-details p{text-align:left !important;hyphens:auto}}
+</style>
+<style id="font-style">
+  /* RPX page typeface: Google Sans for display + body (page-local; shared theme untouched) */
+  :root{--font-display:'Google Sans','Outfit',sans-serif;--font-body:'Google Sans','Noto Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif}
+  body,button,input,select,textarea,.title,.subtitle,.content{font-family:var(--font-body)}
+  h1,h2,h3,h4,.title,.publication-title{font-family:var(--font-display)}
+</style>
 </head>
 
 <body>
@@ -241,23 +521,20 @@
     <div class="progress-track">
       <div class="progress-line"></div>
       <div class="progress-line-fill" id="progress-fill"></div>
-      <div class="progress-item" data-section="abstract">
-        <a href="#abstract"><span class="progress-dot"></span><span class="progress-label">Abstract</span></a>
+      <div class="progress-item" data-section="why">
+        <a href="#why"><span class="progress-dot"></span><span class="progress-label">Problem</span></a>
       </div>
-      <div class="progress-item" data-section="protocol">
-        <a href="#protocol"><span class="progress-dot"></span><span class="progress-label">Protocol</span></a>
-      </div>
-      <div class="progress-item" data-section="tasks">
-        <a href="#tasks"><span class="progress-dot"></span><span class="progress-label">Tasks</span></a>
+      <div class="progress-item" data-section="benchmark">
+        <a href="#benchmark"><span class="progress-dot"></span><span class="progress-label">Benchmark</span></a>
       </div>
       <div class="progress-item" data-section="metrics">
-        <a href="#metrics"><span class="progress-dot"></span><span class="progress-label">Metrics</span></a>
+        <a href="#metrics"><span class="progress-dot"></span><span class="progress-label">Scoring</span></a>
       </div>
       <div class="progress-item" data-section="results">
         <a href="#results"><span class="progress-dot"></span><span class="progress-label">Findings</span></a>
       </div>
       <div class="progress-item" data-section="resources">
-        <a href="#resources"><span class="progress-dot"></span><span class="progress-label">Code &amp; Data</span></a>
+        <a href="#resources"><span class="progress-dot"></span><span class="progress-label">Use RPX</span></a>
       </div>
       <div class="progress-item" data-section="citation">
         <a href="#citation"><span class="progress-dot"></span><span class="progress-label">BibTeX</span></a>
@@ -375,11 +652,11 @@
 
             <div class="is-size-6 publication-authors author-meta-info">
               <span class="author-block affil-inline">
-                <span class="eq-contri"><sup>*</sup>&nbsp;Equal contribution</span>&nbsp;&nbsp;
-                <sup>1</sup><a class="href-link" target="_blank" href="https://utdallas.edu">UT Dallas</a>&nbsp;&nbsp;
-                <sup>2</sup><a class="href-link" target="_blank" href="https://www.ufl.edu">UF</a>&nbsp;&nbsp;
-                <sup>3</sup><a class="href-link" target="_blank" href="https://www.iiit.ac.in">IIIT Hyderabad</a>&nbsp;&nbsp;
-                <sup>4</sup><a class="href-link" target="_blank" href="https://www.utexas.edu">UT Austin</a>
+                <span class="eq-contri"><sup>*</sup>&nbsp;Equal contribution</span>
+                <span class="affil-item"><sup>1</sup><a class="href-link" target="_blank" href="https://utdallas.edu">UT Dallas</a></span>
+                <span class="affil-item"><sup>2</sup><a class="href-link" target="_blank" href="https://www.ufl.edu">UF</a></span>
+                <span class="affil-item"><sup>3</sup><a class="href-link" target="_blank" href="https://www.iiit.ac.in">IIIT Hyderabad</a></span>
+                <span class="affil-item"><sup>4</sup><a class="href-link" target="_blank" href="https://www.utexas.edu">UT Austin</a></span>
               </span>
             </div>
 
@@ -431,7 +708,7 @@
                   </a>
                 </span>
                 <span class="link-block">
-                  <a href="#video" class="external-link button is-normal is-rounded royal-theme-btn">
+                  <a href="#benchmark" class="external-link button is-normal is-rounded royal-theme-btn">
                     <span class="icon"><i class="fas fa-video"></i></span><span>Video</span>
                   </a>
                 </span>
@@ -460,20 +737,24 @@
              alt="RPX overview. A header strip gives the headline counts: 100 real scenes, three phases plus an ego view, 70 daily objects, six tasks, 49 models evaluated zero-shot and about 133K annotated frames. Left: today each perception task is benchmarked on its own data with its own metric. Centre: RPX captures every real scene four times — Clutter, Interaction, Clean and an egocentric view — before, during and after manipulation. Right: six tasks scored the same way, with two diagnostics, phase robustness Phi and worst-phase quality J-min. Below: multi-object scenes by difficulty and phase, each object also captured alone in 360 degrees, and the sensor and annotation modalities. A footer strip links the Hugging Face dataset, the pip toolkit, the docs and the Docker image."
              decoding="async">
         </figure>
-      <p class="fig-caption centered"><b><span class="rpx-wordmark"><span class="rpx-r">R</span><span class="rpx-p">P</span><span class="rpx-x">X</span></span> at a glance.</b>
-          One benchmark, six tasks, the same scenes captured in every phase of a manipulation —
-          with a single diagnostic pair (&Phi; phase robustness, &#119973; worst-phase quality) for all of them.</p>
+      
     </div>
   </section>
 
-  <!-- TL;DR first — the headline idea above the fold -->
-  <section class="section" style="padding-top: 0.5rem; padding-bottom: 0.5rem;">
+  <!-- Why RPX: the motivation, above the fold -->
+  <section class="section" id="tldr">
     <div class="container is-max-desktop">
-      <div class="tldr tldr-rpx">
-        <div class="tldr-head">
-          <span class="tldr-label">TL;DR</span>
-          <span class="tldr-lede">Task-specific leaderboards evaluate perception models on different data, leaving roboticists without a shared basis for choosing one as manipulation changes the scene. RPX captures 100 real scenes before, during and after manipulation in four modalities &mdash; RGB-D, 6-DoF camera pose, a concurrent egocentric view, and instance masks, tracklets and object attributes. Six tasks and 49 models are reported here; the toolkit registers ten tasks, and further tasks, metrics and models can be added as needed. Across 65 zero-shot evaluations, none clears the thresholds for both worst-phase quality and phase robustness.</span>
-        </div>
+      <div class="tldr-box">
+        <p class="tldr-tag">TL;DR</p>
+        <p class="tldr-text">49 perception models, six tasks, the same 100 real scenes captured before, during and after manipulation. <b>None of the 65 evaluations is both high-quality and phase-robust:</b> the right model depends on the task and the scene condition.</p>
+        <details class="abs-details" id="abstract"><summary>Read the full abstract</summary><p>
+              Robots increasingly pick perception models off the shelf, and their errors propagate to the actions that follow.
+              Yet these models are ranked task by task on separate leaderboards, not on the same scene as a robot changes it.
+              We present <b class="rpx-wordmark"><span class="rpx-r">R</span><span class="rpx-p">P</span><span class="rpx-x">X</span></b> (Robot Perception X): 100 real-world scenes captured with commodity RGB-D sensors before, during, and after manipulation, plus an egocentric view, with ground truth shared across six perception tasks.
+              Two diagnostics, phase robustness <b>&Phi;</b> and worst-phase quality <b>&#119973;<sub>min</sub></b>, place every model on a common scale.
+              Across 49 models and 65 zero-shot evaluations, the right model depends on the task and scene condition: depth and tracking show significant phase effects (<em>p</em>&lt;0.001), rankings shift with prompting mode and input modality, and no evaluation reaches both &#119973;<sub>min</sub>&nbsp;&ge;&nbsp;0.75 and &Phi;&nbsp;&ge;&nbsp;0.86.
+              <b class="rpx-wordmark"><span class="rpx-r">R</span><span class="rpx-p">P</span><span class="rpx-x">X</span></b> pinpoints the phases and scene difficulty tiers where each model struggles; the dataset and toolkit are public.
+            </p></details>
       </div>
     </div>
   </section>
@@ -481,20 +762,54 @@
   <!-- Section TOC (narrow screens; sidebar handles wide) -->
   <div class="container is-max-desktop">
     <nav class="page-nav" aria-label="Sections">
-      <a href="#abstract">Abstract</a>
-      <a href="#protocol">Protocol</a>
-      <a href="#tasks">Tasks</a>
-      <a href="#metrics">Metrics</a>
+      <a href="#why">Problem</a>
+      <a href="#benchmark">Benchmark</a>
+      <a href="#metrics">Scoring</a>
       <a href="#results">Findings</a>
-      <a href="#resources">Code &amp; Data</a>
+      <a href="#resources">Use RPX</a>
       <a href="#citation">BibTeX</a>
     </nav>
   </div>
 
-  <!-- Dataset showcase video (silent) -->
-  <section class="section" id="video" style="padding-top: 0.5rem; padding-bottom: 1rem;">
+  <section class="section" id="why">
     <div class="container is-max-desktop">
-      <div class="clap-player" data-clap-player>
+      <h2 class="title is-3 royal-theme has-text-centered">Which model should a robot pick?</h2>
+      <div class="title-line"></div>
+      <div class="pipeline">
+        <div class="step">
+          <div class="num">The cost</div>
+          <h4>Errors become actions</h4>
+          <p>OK-Robot's top specific failure: the wrong object. SceneReplica: perception and planning failures dominate.</p>
+        </div>
+        <div class="step">
+          <div class="num">The gap</div>
+          <h4>One benchmark per task</h4>
+          <p>Depth: NYU Depth V2 &#183; tracking: DAVIS &#183; VLMs: internet QA. Never the same scene.</p>
+        </div>
+        <div class="step">
+          <div class="num">The reality</div>
+          <h4>The robot changes the scene</h4>
+          <p>Clutter &#8594; hands &#8594; clean, seen by commodity RGB-D cameras.</p>
+        </div>
+      </div>
+      <p class="bridge"><b class="rpx-wordmark"><span class="rpx-r">R</span><span class="rpx-p">P</span><span class="rpx-x">X</span></b> puts every model on the same scenes, before, during and after manipulation.</p>
+    </div>
+  </section>
+
+
+
+  <!-- Dataset showcase video (silent) -->
+  <section class="section" id="benchmark">
+    <div class="container is-max-desktop">
+      <h2 class="title is-3 royal-theme has-text-centered">Same Scene, Four Captures</h2>
+      <div class="title-line"></div>
+      <div class="phase-flow">
+        <div class="pf"><i style="--c:#5b2a86"></i><b>Clutter</b><span>before</span></div><span class="pf-arr">&#8594;</span>
+        <div class="pf"><i style="--c:#9b4dca"></i><b>Interaction</b><span>during</span></div><span class="pf-arr">&#8594;</span>
+        <div class="pf"><i style="--c:#b48fd6"></i><b>Clean</b><span>after</span></div><span class="pf-plus">+</span>
+        <div class="pf pf-ego"><i style="--c:#e05297"></i><b>Ego</b><span>head-mounted, during Interaction</span></div>
+      </div>
+      <div class="clap-video-wrap"><div class="clap-player" data-clap-player>
         <span class="cp-label"><i class="fas fa-play-circle" aria-hidden="true"></i>&nbsp;Dataset&nbsp;Showcase</span>
         <div class="cp-stage">
           <video class="cp-video" playsinline preload="metadata" poster="./assets/images/video-poster.webp">
@@ -530,180 +845,8 @@
           </button>
         </div>
       </div>
-    </div>
-  </section>
-
-  <!-- Abstract -->
-  <section class="section" id="abstract">
-    <div class="container is-max-desktop">
-      <div class="columns is-centered has-text-centered">
-        <div class="column">
-          <h2 class="title is-3 royal-theme has-text-centered">Abstract</h2>
-          <div class="title-line"></div>
-          <div class="content has-text-justified">
-            <p>
-              Robots change the scenes they perceive. A hand enters the frame, objects move, and the scene at
-              the end differs from the start. Yet the perception models on these robots are chosen from
-              benchmarks of frozen scenes. This paper asks how much that mismatch matters.
-            </p>
-            <p>
-              We introduce <b class="rpx-wordmark"><span class="rpx-r">R</span><span class="rpx-p">P</span><span class="rpx-x">X</span></b>,
-              a benchmark of 100 real scenes with 70 everyday objects, recorded with robot-grade sensors
-              <em>before</em>, <em>during</em>, and <em>after</em> manipulation — ∼133K annotated frames. We
-              evaluate <b>49 pretrained models</b> zero-shot on <b>six tasks</b> (<b>65 evaluations</b>): image depth, video depth,
-              multi-object tracking, relative camera pose, and two forms of visual question answering.
-            </p>
-          <p>
-              Two numbers summarize each model: phase robustness <b>&Phi;</b> from a repeated-measures MANOVA
-              and worst-phase quality <b>&#119973;<sub>min</sub></b>. The results are not subtle. Every depth and
-              tracking model and 20 of 24 VLM evaluations change significantly across phases
-              (<em>p</em>&lt;0.001); near-range video-depth error grows <b>2.0&ndash;4.4&times;</b> while the robot
-              acts, every tracker falls to <b>&Phi;&nbsp;=&nbsp;0.21&ndash;0.55</b> on transitions through
-              Interaction, and the best in-context grounding reaches only
-              <b>&#119973;<sub>min</sub>&nbsp;=&nbsp;0.23</b>. Relative pose alone holds steady
-              (&Phi;&nbsp;=&nbsp;0.86&ndash;0.97) &mdash; and it is the one task Interaction is not evaluated on.
-            </p>
-            <p>
-              Rankings also change from task to task. The model that tops a static leaderboard is not the one
-              that keeps working once the robot moves.
-              <b class="rpx-wordmark"><span class="rpx-r">R</span><span class="rpx-p">P</span><span class="rpx-x">X</span></b>
-              tells them apart — and, because every failure is localized to a specific phase and scene, gives
-              model developers the diagnostic structure to see <b>where</b> a model breaks, not just <b>that</b> it does.
-            </p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Three-Phase Protocol -->
-  <section class="section" id="protocol">
-    <div class="container is-max-desktop">
-      <h2 class="title is-3 royal-theme has-text-centered">Three-Phase Protocol</h2>
-      <div class="title-line"></div>
-      <p class="results-sub">Observe · Act · Verify — every scene captured in all three states.</p>
-
-      <div class="pipeline">
-        <div class="step">
-          <div class="num">Phase 1</div>
-          <h4>Clutter</h4>
-          <p>Static, pre-interaction. The scene is arranged; the robot observes and plans.</p>
-        </div>
-        <div class="step">
-          <div class="num">Phase 2</div>
-          <h4>Interaction</h4>
-          <p>Dynamic, mid-manipulation. Hands enter, objects move, occlusions change.</p>
-        </div>
-        <div class="step">
-          <div class="num">Phase 3</div>
-          <h4>Clean</h4>
-          <p>Static, post-interaction. New arrangement; the robot re-perceives to verify.</p>
-        </div>
-      </div>
-
-      <p class="section-lede">
-        A fourth <b>Ego</b> stream records the head-mounted egocentric view throughout Interaction,
-        concurrent with the exocentric camera — the same moment from two viewpoints.
-      </p>
-
-      <figure class="paper-fig">
-        <img src="./assets/images/rig-three-panel.webp"
-             alt="Capture setup. (a) Hand-carried rig: RealSense D435 and T265 on a 3D mount with a camera clamp, tethered to a laptop. (b) The T265-to-D435 transform and the 180-degree flip between them. (c) The same scene shot in Clutter, Interaction and Clean, with a head-mounted GoPro recording the egocentric view."
-             decoding="async">
-        </figure>
-      <p class="fig-caption centered"><b>Capture setup.</b> A hand-carried D435&nbsp;+&nbsp;T265 rig with a head-mounted GoPro for the ego stream —
-          robot-grade sensors, not internet imagery.</p>
-
-      <h3 class="title is-5 royal-theme has-text-centered modality-title">Four Modalities per Scene</h3>
-      <p class="section-lede">
-        Every exocentric frame carries colour, metric depth and a 6-DoF camera pose; the egocentric stream
-        adds a second viewpoint of the same moment. Annotations are shared across both.
-      </p>
-
-      <div class="pipeline modality-pipeline">
-        <div class="step">
-          <div class="num">D435 &middot; 640&times;480</div>
-          <h4>RGB-D</h4>
-          <p>Colour and metric depth. The depth sensor is also the ground truth both depth tasks are scored against.</p>
-        </div>
-        <div class="step">
-          <div class="num">T265 &middot; 2&times;848&times;800</div>
-          <h4>Fisheye stereo &amp; 6-DoF pose</h4>
-          <p>Visual-inertial odometry. The calibrated T265&rarr;D435 extrinsic gives every D435 frame a metric camera pose.</p>
-        </div>
-        <div class="step">
-          <div class="num">GoPro &middot; 1920&times;1080</div>
-          <h4>Egocentric RGB</h4>
-          <p>Head-mounted, recorded throughout Interaction at <b>6.75&times;</b> the exocentric resolution. RGB only.</p>
-        </div>
-        <div class="step">
-          <div class="num">Annotations</div>
-          <h4>Masks, tracklets &amp; attributes</h4>
-          <p>Instance masks and tracks for both viewpoints, plus a per-object attribute questionnaire that drives the VQA tasks.</p>
-        </div>
-      </div>
-
-      <p class="fig-caption centered">
-        The <b>multi-object stream</b> holds &sim;98K frames &mdash; 100 scenes &times; 3 phases at &sim;250 D435 frames each, plus the ego stream.
-        The <b>single-object stream</b> adds &sim;35K: each of the 70 objects alone in RGB-D, pose and calibrated stereo, which supply the
-        reference images for in-context grounding.
-      </p>
-    </div>
-  </section>
-
-  <!-- Six Tasks -->
-  <section class="section" id="tasks">
-    <div class="container is-max-desktop">
-      <h2 class="title is-3 royal-theme has-text-centered">Six Tasks</h2>
-      <div class="title-line"></div>
-      <p class="results-sub">Same scenes · same objects · same three-phase structure.</p>
-
-      <div class="pipeline">
-        <div class="step">
-          <div class="num">T1 · 10 models</div>
-          <h4>Image Depth</h4>
-          <p>Single-frame metric and relative depth from RGB.</p>
-        </div>
-        <div class="step">
-          <div class="num">T2 · 10 models</div>
-          <h4>Video Depth</h4>
-          <p>Temporal depth estimation from video clips with consistency metrics.</p>
-        </div>
-        <div class="step">
-          <div class="num">T3 · 11 models</div>
-          <h4>Tracking</h4>
-          <p>Multi-object tracking with mask and text initialization.</p>
-        </div>
-        <div class="step">
-          <div class="num">T4 · 10 models</div>
-          <h4>Relative Pose</h4>
-          <p>Camera pose estimation from image pairs (Clutter &amp; Clean).</p>
-        </div>
-        <div class="step">
-          <div class="num">T5 · 12 models</div>
-          <h4>Regular VQA</h4>
-          <p>Text-prompted visual grounding — localize objects by attributes.</p>
-        </div>
-        <div class="step">
-          <div class="num">T6 · 12 models</div>
-          <h4>In-Context VQA</h4>
-          <p>Visual grounding from a reference image — no text identity cues.</p>
-        </div>
-      </div>
-
-      <div class="result-block">
-        <div class="result-eyebrow"><span class="rb-dot"></span>Extensible by design</div>
-        <div class="content">
-          <p>
-            These six are what the paper reports, not what the benchmark is limited to. The
-            <a class="href-link" target="_blank" href="https://pypi.org/project/rpx-benchmark/">toolkit</a>
-            registers <b>ten tasks</b> &mdash; object segmentation, object detection, open-vocabulary
-            detection, sparse depth and keypoint matching among them &mdash; each declaring a primary metric
-            that drives the phase score. Adapter interfaces cover custom-model integration, so further
-            tasks, metrics and models can be added as the benchmark grows.
-          </p>
-        </div>
-      </div>
+      <p class="task-row-head">Six tasks, scored on the same captures</p>
+      <div class="task-row"><span class="tchip"><em>T1</em>Image depth<small>10 models</small></span><span class="tchip"><em>T2</em>Video depth<small>10 models</small></span><span class="tchip"><em>T3</em>Tracking<small>11 models</small></span><span class="tchip"><em>T4</em>Relative pose<small>10 models</small></span><span class="tchip"><em>T5</em>Regular VQA<small>12 models</small></span><span class="tchip"><em>T6</em>In-context VQA<small>12 models</small></span></div>
     </div>
   </section>
 
@@ -712,102 +855,101 @@
     <div class="container is-max-desktop">
       <h2 class="title is-3 royal-theme has-text-centered">Two Numbers per Model</h2>
       <div class="title-line"></div>
-      <p class="results-sub">Every task, every model, reduced to the same pair — so they can be compared at all.</p>
+      <div class="two-num">
+        <div><span class="tn-sym">&Phi;</span><b>Phase robustness</b><span>How steady across phases? <i>1 = no phase effect; below 0.86 = large effect.</i></span></div>
+        <div><span class="tn-sym">&#119973;<sub>min</sub></span><b>Worst-phase quality</b><span>How good in its worst phase? <i>0 to 1, higher is better; 0.75 = high quality.</i></span></div>
+      </div>
 
-      <figure class="paper-fig">
+      <figure class="paper-fig paper-fig-narrow">
         <img src="./assets/images/metric-pipeline.webp"
-             alt="Evaluation pipeline. (a) The metric tensor over scenes, phases and metrics. (b) Difficulty between scenes, split easy/medium/hard. (c) Phase within scene, across Clutter, Interaction, Clean and the optional Ego view. (d) Repeated-measures MANOVA with Wilks lambda and pairwise T-squared tests. (e) Phase robustness Phi per transition, per tier and ego-versus-exo. (f) Worst-phase quality: desirability, JEDI, then the worst-phase minimum."
+             alt="Evaluation pipeline. (a) Per task and model, the task's K metric scores per scene and phase form a tensor, with the ego view optional. (b) Slices along scenes form Easy, Medium and Hard difficulty tiers. (c) Slices along phases, Clutter, Interaction, Clean and optional Ego, are compared within each scene and feed the quality score. (d) Repeated-measures MANOVA gives Wilks lambda (does phase matter?) and paired Hotelling T-squared tests (which transition?), also run per tier. (e) Phase robustness Phi overall, per tier, per transition and ego versus exo, with 0.86 marking a large phase effect. (f) Worst-phase quality: per-metric desirabilities d_k combine into a per-cell JEDI score, averaged per phase; the worst phase, J-min, ranks models."
              decoding="async">
         </figure>
-      <p class="fig-caption centered"><b>Evaluation pipeline.</b> Each model's per-scene, per-phase metrics form one tensor.
-          A repeated-measures MANOVA turns it into <b>&Phi;</b> — how little the model moves across phases —
-          while a desirability aggregation gives <b>&#119973;<sub>min</sub></b>, how good it still is in its worst phase.</p>
+      
     </div>
   </section>
 
   <!-- Key Findings -->
   <section class="section" id="results">
     <div class="container is-max-desktop">
-      <h2 class="title is-3 royal-theme has-text-centered">Key Findings</h2>
+      <h2 class="title is-3 royal-theme has-text-centered">What We Found</h2>
       <div class="title-line"></div>
-      <p class="results-sub">Perception degrades where the robot acts — and the degradation is measurable.</p>
+      <p class="results-sub">49 pretrained models &#183; 65 zero-shot evaluations &#183; the same scenes for every task.</p>
 
-      <div class="result-block">
-        <div class="result-eyebrow"><span class="rb-dot"></span>Interaction is the principal stress</div>
-        <div class="content">
-          <p>
-            Clutter&nbsp;&rarr;&nbsp;Interaction is the hardest transition for <b>15 of 20</b> depth models,
-            and near-range <em>video</em>-depth error at 0.3&ndash;1.0&nbsp;m &mdash; the range a robot
-            grasps in &mdash; grows <b>2.0&ndash;4.4&times;</b> during Interaction across all ten models. Every tracker is phase-sensitive
-            (&Phi;&nbsp;&le;&nbsp;0.75): transitions through Interaction fall to
-            <b>&Phi;&nbsp;=&nbsp;0.21&ndash;0.55</b>, while Clutter&nbsp;&harr;&nbsp;Clean stays at
-            0.73&ndash;0.98. Relative pose is the lone exception (&Phi;&nbsp;=&nbsp;0.86&ndash;0.97, no
-            difficulty tier significant) &mdash; but it is also the one task Interaction is not evaluated on.
-          </p>
-        </div>
+      <p class="vz-q-hero"><span class="vz-tag" aria-hidden="true">Q1</span>Is any model both high-quality and phase-robust?</p>
+      <div class="vz-hero">
+        <div class="vz-big">0<span>of 65</span></div>
+        <p class="vz-hero-text"><span class="vz-tag is-a" aria-hidden="true">A</span><b class="vz-ans">No.</b> None of the 65 evaluations is both high-quality (&#119973;<sub>min</sub>&nbsp;&#8805;&nbsp;0.75) <em>and</em> phase-robust (&Phi;&nbsp;&#8805;&nbsp;0.86).</p>
+      </div>
+      <div class="vz-minis"><figure class="vz-mini"><figcaption><b>Tracking</b><span>n&#8201;=&#8201;11</span></figcaption><svg class="vz" viewBox="0 0 210 156" role="img" aria-label="Tracking: 11 evaluations, none in the golden zone"><rect x="30" y="10" width="170" height="122" class="vz-plot"/><rect x="157.5" y="10" width="42.5" height="28.5" class="vz-gz"/><text x="178.8" y="28.2" class="vz-gzn" text-anchor="middle">0</text><line x1="157.5" x2="157.5" y1="10" y2="132" class="vz-thr"/><line x1="30" x2="200" y1="38.5" y2="38.5" class="vz-thr"/><text x="30.0" y="146" class="vz-tick" text-anchor="middle">0</text><text x="157.5" y="146" class="vz-tick" text-anchor="middle">.75</text><text x="200.0" y="146" class="vz-tick" text-anchor="middle">1</text><text x="25" y="136.0" class="vz-tick" text-anchor="end">.4</text><text x="25" y="42.5" class="vz-tick" text-anchor="end">.86</text><text x="25" y="14.0" class="vz-tick" text-anchor="end">1</text><circle cx="150.7" cy="75.1" r="2.6" class="vz-pt-bg"/><circle cx="149.0" cy="105.6" r="2.6" class="vz-pt-bg"/><circle cx="147.3" cy="99.5" r="2.6" class="vz-pt-bg"/><circle cx="140.5" cy="93.4" r="2.6" class="vz-pt-bg"/><circle cx="135.4" cy="97.4" r="2.6" class="vz-pt-bg"/><circle cx="123.5" cy="103.5" r="2.6" class="vz-pt-bg"/><circle cx="116.7" cy="91.3" r="2.6" class="vz-pt-bg"/><circle cx="111.6" cy="79.1" r="2.6" class="vz-pt-bg"/><circle cx="101.4" cy="52.7" r="2.6" class="vz-pt-bg"/><circle cx="89.5" cy="83.2" r="2.6" class="vz-pt-bg"/><circle cx="149.0" cy="56.8" r="2.6" class="vz-pt-bg"/><circle cx="138.8" cy="115.7" r="2.6" class="vz-pt-bg"/><circle cx="137.1" cy="103.5" r="2.6" class="vz-pt-bg"/><circle cx="133.7" cy="121.8" r="2.6" class="vz-pt-bg"/><circle cx="123.5" cy="117.8" r="2.6" class="vz-pt-bg"/><circle cx="113.3" cy="103.5" r="2.6" class="vz-pt-bg"/><circle cx="113.3" cy="107.6" r="2.6" class="vz-pt-bg"/><circle cx="81.0" cy="103.5" r="2.6" class="vz-pt-bg"/><circle cx="74.2" cy="97.4" r="2.6" class="vz-pt-bg"/><circle cx="64.0" cy="95.4" r="2.6" class="vz-pt-bg"/><circle cx="94.6" cy="36.4" r="2.6" class="vz-pt-bg"/><circle cx="92.9" cy="28.3" r="2.6" class="vz-pt-bg"/><circle cx="87.8" cy="24.2" r="2.6" class="vz-pt-bg"/><circle cx="87.8" cy="28.3" r="2.6" class="vz-pt-bg"/><circle cx="84.4" cy="18.1" r="2.6" class="vz-pt-bg"/><circle cx="77.6" cy="28.3" r="2.6" class="vz-pt-bg"/><circle cx="74.2" cy="20.2" r="2.6" class="vz-pt-bg"/><circle cx="70.8" cy="26.3" r="2.6" class="vz-pt-bg"/><circle cx="57.2" cy="16.1" r="2.6" class="vz-pt-bg"/><circle cx="43.6" cy="38.5" r="2.6" class="vz-pt-bg"/><circle cx="126.9" cy="87.3" r="2.6" class="vz-pt-bg"/><circle cx="103.1" cy="40.5" r="2.6" class="vz-pt-bg"/><circle cx="118.4" cy="50.7" r="2.6" class="vz-pt-bg"/><circle cx="67.4" cy="56.8" r="2.6" class="vz-pt-bg"/><circle cx="104.8" cy="62.9" r="2.6" class="vz-pt-bg"/><circle cx="96.3" cy="87.3" r="2.6" class="vz-pt-bg"/><circle cx="99.7" cy="66.9" r="2.6" class="vz-pt-bg"/><circle cx="50.4" cy="26.3" r="2.6" class="vz-pt-bg"/><circle cx="89.5" cy="60.8" r="2.6" class="vz-pt-bg"/><circle cx="92.9" cy="79.1" r="2.6" class="vz-pt-bg"/><circle cx="53.8" cy="14.1" r="2.6" class="vz-pt-bg"/><circle cx="50.4" cy="18.1" r="2.6" class="vz-pt-bg"/><circle cx="69.1" cy="81.2" r="2.6" class="vz-pt-bg"/><circle cx="67.4" cy="60.8" r="2.6" class="vz-pt-bg"/><circle cx="55.5" cy="58.8" r="2.6" class="vz-pt-bg"/><circle cx="35.1" cy="52.7" r="2.6" class="vz-pt-bg"/><circle cx="48.7" cy="56.8" r="2.6" class="vz-pt-bg"/><circle cx="45.3" cy="44.6" r="2.6" class="vz-pt-bg"/><circle cx="38.5" cy="24.2" r="2.6" class="vz-pt-bg"/><circle cx="33.4" cy="22.2" r="2.6" class="vz-pt-bg"/><circle cx="35.1" cy="20.2" r="2.6" class="vz-pt-bg"/><circle cx="35.1" cy="48.6" r="2.6" class="vz-pt-bg"/><circle cx="31.7" cy="22.2" r="2.6" class="vz-pt-bg"/><circle cx="33.4" cy="18.1" r="2.6" class="vz-pt-bg"/><circle cx="193.2" cy="73.0" r="4.4" class="vz-pt"><title>SAM 2 Long: J_min 0.96, Φ 0.69</title></circle><circle cx="191.5" cy="64.9" r="4.4" class="vz-pt"><title>SAM 2: J_min 0.95, Φ 0.73</title></circle><circle cx="191.5" cy="69.0" r="4.4" class="vz-pt"><title>DAM4SAM: J_min 0.95, Φ 0.71</title></circle><circle cx="188.1" cy="69.0" r="4.4" class="vz-pt"><title>EdgeTAM: J_min 0.93, Φ 0.71</title></circle><circle cx="188.1" cy="77.1" r="4.4" class="vz-pt"><title>Cutie: J_min 0.93, Φ 0.67</title></circle><circle cx="186.4" cy="64.9" r="4.4" class="vz-pt"><title>SAM 2++: J_min 0.92, Φ 0.73</title></circle><circle cx="181.3" cy="79.1" r="4.4" class="vz-pt"><title>XMem: J_min 0.89, Φ 0.66</title></circle><circle cx="177.9" cy="85.2" r="4.4" class="vz-pt"><title>MiTS: J_min 0.87, Φ 0.63</title></circle><circle cx="177.9" cy="111.7" r="4.4" class="vz-pt"><title>SAM 3.1 (box): J_min 0.87, Φ 0.50</title></circle><circle cx="164.3" cy="60.8" r="4.4" class="vz-pt"><title>GSAM2: J_min 0.79, Φ 0.75</title></circle><circle cx="152.4" cy="87.3" r="4.4" class="vz-pt"><title>SAM 3.1 (text): J_min 0.72, Φ 0.62</title></circle></svg></figure><figure class="vz-mini"><figcaption><b>Image depth</b><span>n&#8201;=&#8201;10</span></figcaption><svg class="vz" viewBox="0 0 210 156" role="img" aria-label="Image depth: 10 evaluations, none in the golden zone"><rect x="30" y="10" width="170" height="122" class="vz-plot"/><rect x="157.5" y="10" width="42.5" height="28.5" class="vz-gz"/><text x="178.8" y="28.2" class="vz-gzn" text-anchor="middle">0</text><line x1="157.5" x2="157.5" y1="10" y2="132" class="vz-thr"/><line x1="30" x2="200" y1="38.5" y2="38.5" class="vz-thr"/><text x="30.0" y="146" class="vz-tick" text-anchor="middle">0</text><text x="157.5" y="146" class="vz-tick" text-anchor="middle">.75</text><text x="200.0" y="146" class="vz-tick" text-anchor="middle">1</text><text x="25" y="136.0" class="vz-tick" text-anchor="end">.4</text><text x="25" y="42.5" class="vz-tick" text-anchor="end">.86</text><text x="25" y="14.0" class="vz-tick" text-anchor="end">1</text><circle cx="149.0" cy="56.8" r="2.6" class="vz-pt-bg"/><circle cx="138.8" cy="115.7" r="2.6" class="vz-pt-bg"/><circle cx="137.1" cy="103.5" r="2.6" class="vz-pt-bg"/><circle cx="133.7" cy="121.8" r="2.6" class="vz-pt-bg"/><circle cx="123.5" cy="117.8" r="2.6" class="vz-pt-bg"/><circle cx="113.3" cy="103.5" r="2.6" class="vz-pt-bg"/><circle cx="113.3" cy="107.6" r="2.6" class="vz-pt-bg"/><circle cx="81.0" cy="103.5" r="2.6" class="vz-pt-bg"/><circle cx="74.2" cy="97.4" r="2.6" class="vz-pt-bg"/><circle cx="64.0" cy="95.4" r="2.6" class="vz-pt-bg"/><circle cx="193.2" cy="73.0" r="2.6" class="vz-pt-bg"/><circle cx="191.5" cy="64.9" r="2.6" class="vz-pt-bg"/><circle cx="191.5" cy="69.0" r="2.6" class="vz-pt-bg"/><circle cx="188.1" cy="69.0" r="2.6" class="vz-pt-bg"/><circle cx="188.1" cy="77.1" r="2.6" class="vz-pt-bg"/><circle cx="186.4" cy="64.9" r="2.6" class="vz-pt-bg"/><circle cx="181.3" cy="79.1" r="2.6" class="vz-pt-bg"/><circle cx="177.9" cy="85.2" r="2.6" class="vz-pt-bg"/><circle cx="177.9" cy="111.7" r="2.6" class="vz-pt-bg"/><circle cx="164.3" cy="60.8" r="2.6" class="vz-pt-bg"/><circle cx="152.4" cy="87.3" r="2.6" class="vz-pt-bg"/><circle cx="94.6" cy="36.4" r="2.6" class="vz-pt-bg"/><circle cx="92.9" cy="28.3" r="2.6" class="vz-pt-bg"/><circle cx="87.8" cy="24.2" r="2.6" class="vz-pt-bg"/><circle cx="87.8" cy="28.3" r="2.6" class="vz-pt-bg"/><circle cx="84.4" cy="18.1" r="2.6" class="vz-pt-bg"/><circle cx="77.6" cy="28.3" r="2.6" class="vz-pt-bg"/><circle cx="74.2" cy="20.2" r="2.6" class="vz-pt-bg"/><circle cx="70.8" cy="26.3" r="2.6" class="vz-pt-bg"/><circle cx="57.2" cy="16.1" r="2.6" class="vz-pt-bg"/><circle cx="43.6" cy="38.5" r="2.6" class="vz-pt-bg"/><circle cx="126.9" cy="87.3" r="2.6" class="vz-pt-bg"/><circle cx="103.1" cy="40.5" r="2.6" class="vz-pt-bg"/><circle cx="118.4" cy="50.7" r="2.6" class="vz-pt-bg"/><circle cx="67.4" cy="56.8" r="2.6" class="vz-pt-bg"/><circle cx="104.8" cy="62.9" r="2.6" class="vz-pt-bg"/><circle cx="96.3" cy="87.3" r="2.6" class="vz-pt-bg"/><circle cx="99.7" cy="66.9" r="2.6" class="vz-pt-bg"/><circle cx="50.4" cy="26.3" r="2.6" class="vz-pt-bg"/><circle cx="89.5" cy="60.8" r="2.6" class="vz-pt-bg"/><circle cx="92.9" cy="79.1" r="2.6" class="vz-pt-bg"/><circle cx="53.8" cy="14.1" r="2.6" class="vz-pt-bg"/><circle cx="50.4" cy="18.1" r="2.6" class="vz-pt-bg"/><circle cx="69.1" cy="81.2" r="2.6" class="vz-pt-bg"/><circle cx="67.4" cy="60.8" r="2.6" class="vz-pt-bg"/><circle cx="55.5" cy="58.8" r="2.6" class="vz-pt-bg"/><circle cx="35.1" cy="52.7" r="2.6" class="vz-pt-bg"/><circle cx="48.7" cy="56.8" r="2.6" class="vz-pt-bg"/><circle cx="45.3" cy="44.6" r="2.6" class="vz-pt-bg"/><circle cx="38.5" cy="24.2" r="2.6" class="vz-pt-bg"/><circle cx="33.4" cy="22.2" r="2.6" class="vz-pt-bg"/><circle cx="35.1" cy="20.2" r="2.6" class="vz-pt-bg"/><circle cx="35.1" cy="48.6" r="2.6" class="vz-pt-bg"/><circle cx="31.7" cy="22.2" r="2.6" class="vz-pt-bg"/><circle cx="33.4" cy="18.1" r="2.6" class="vz-pt-bg"/><circle cx="150.7" cy="75.1" r="4.4" class="vz-pt"><title>Metric3D V2: J_min 0.71, Φ 0.68</title></circle><circle cx="149.0" cy="105.6" r="4.4" class="vz-pt"><title>DA3 Metric-L: J_min 0.70, Φ 0.53</title></circle><circle cx="147.3" cy="99.5" r="4.4" class="vz-pt"><title>UniDepth V2: J_min 0.69, Φ 0.56</title></circle><circle cx="140.5" cy="93.4" r="4.4" class="vz-pt"><title>FE2E: J_min 0.65, Φ 0.59</title></circle><circle cx="135.4" cy="97.4" r="4.4" class="vz-pt"><title>Depth Pro: J_min 0.62, Φ 0.57</title></circle><circle cx="123.5" cy="103.5" r="4.4" class="vz-pt"><title>DA-V2 Large: J_min 0.55, Φ 0.54</title></circle><circle cx="116.7" cy="91.3" r="4.4" class="vz-pt"><title>ZipDepth: J_min 0.51, Φ 0.60</title></circle><circle cx="111.6" cy="79.1" r="4.4" class="vz-pt"><title>MoGe-2 ViT-L: J_min 0.48, Φ 0.66</title></circle><circle cx="101.4" cy="52.7" r="4.4" class="vz-pt"><title>HyDen: J_min 0.42, Φ 0.79</title></circle><circle cx="89.5" cy="83.2" r="4.4" class="vz-pt"><title>Lotus-2: J_min 0.35, Φ 0.64</title></circle></svg></figure><figure class="vz-mini"><figcaption><b>Video depth</b><span>n&#8201;=&#8201;10</span></figcaption><svg class="vz" viewBox="0 0 210 156" role="img" aria-label="Video depth: 10 evaluations, none in the golden zone"><rect x="30" y="10" width="170" height="122" class="vz-plot"/><rect x="157.5" y="10" width="42.5" height="28.5" class="vz-gz"/><text x="178.8" y="28.2" class="vz-gzn" text-anchor="middle">0</text><line x1="157.5" x2="157.5" y1="10" y2="132" class="vz-thr"/><line x1="30" x2="200" y1="38.5" y2="38.5" class="vz-thr"/><text x="30.0" y="146" class="vz-tick" text-anchor="middle">0</text><text x="157.5" y="146" class="vz-tick" text-anchor="middle">.75</text><text x="200.0" y="146" class="vz-tick" text-anchor="middle">1</text><text x="25" y="136.0" class="vz-tick" text-anchor="end">.4</text><text x="25" y="42.5" class="vz-tick" text-anchor="end">.86</text><text x="25" y="14.0" class="vz-tick" text-anchor="end">1</text><circle cx="150.7" cy="75.1" r="2.6" class="vz-pt-bg"/><circle cx="149.0" cy="105.6" r="2.6" class="vz-pt-bg"/><circle cx="147.3" cy="99.5" r="2.6" class="vz-pt-bg"/><circle cx="140.5" cy="93.4" r="2.6" class="vz-pt-bg"/><circle cx="135.4" cy="97.4" r="2.6" class="vz-pt-bg"/><circle cx="123.5" cy="103.5" r="2.6" class="vz-pt-bg"/><circle cx="116.7" cy="91.3" r="2.6" class="vz-pt-bg"/><circle cx="111.6" cy="79.1" r="2.6" class="vz-pt-bg"/><circle cx="101.4" cy="52.7" r="2.6" class="vz-pt-bg"/><circle cx="89.5" cy="83.2" r="2.6" class="vz-pt-bg"/><circle cx="193.2" cy="73.0" r="2.6" class="vz-pt-bg"/><circle cx="191.5" cy="64.9" r="2.6" class="vz-pt-bg"/><circle cx="191.5" cy="69.0" r="2.6" class="vz-pt-bg"/><circle cx="188.1" cy="69.0" r="2.6" class="vz-pt-bg"/><circle cx="188.1" cy="77.1" r="2.6" class="vz-pt-bg"/><circle cx="186.4" cy="64.9" r="2.6" class="vz-pt-bg"/><circle cx="181.3" cy="79.1" r="2.6" class="vz-pt-bg"/><circle cx="177.9" cy="85.2" r="2.6" class="vz-pt-bg"/><circle cx="177.9" cy="111.7" r="2.6" class="vz-pt-bg"/><circle cx="164.3" cy="60.8" r="2.6" class="vz-pt-bg"/><circle cx="152.4" cy="87.3" r="2.6" class="vz-pt-bg"/><circle cx="94.6" cy="36.4" r="2.6" class="vz-pt-bg"/><circle cx="92.9" cy="28.3" r="2.6" class="vz-pt-bg"/><circle cx="87.8" cy="24.2" r="2.6" class="vz-pt-bg"/><circle cx="87.8" cy="28.3" r="2.6" class="vz-pt-bg"/><circle cx="84.4" cy="18.1" r="2.6" class="vz-pt-bg"/><circle cx="77.6" cy="28.3" r="2.6" class="vz-pt-bg"/><circle cx="74.2" cy="20.2" r="2.6" class="vz-pt-bg"/><circle cx="70.8" cy="26.3" r="2.6" class="vz-pt-bg"/><circle cx="57.2" cy="16.1" r="2.6" class="vz-pt-bg"/><circle cx="43.6" cy="38.5" r="2.6" class="vz-pt-bg"/><circle cx="126.9" cy="87.3" r="2.6" class="vz-pt-bg"/><circle cx="103.1" cy="40.5" r="2.6" class="vz-pt-bg"/><circle cx="118.4" cy="50.7" r="2.6" class="vz-pt-bg"/><circle cx="67.4" cy="56.8" r="2.6" class="vz-pt-bg"/><circle cx="104.8" cy="62.9" r="2.6" class="vz-pt-bg"/><circle cx="96.3" cy="87.3" r="2.6" class="vz-pt-bg"/><circle cx="99.7" cy="66.9" r="2.6" class="vz-pt-bg"/><circle cx="50.4" cy="26.3" r="2.6" class="vz-pt-bg"/><circle cx="89.5" cy="60.8" r="2.6" class="vz-pt-bg"/><circle cx="92.9" cy="79.1" r="2.6" class="vz-pt-bg"/><circle cx="53.8" cy="14.1" r="2.6" class="vz-pt-bg"/><circle cx="50.4" cy="18.1" r="2.6" class="vz-pt-bg"/><circle cx="69.1" cy="81.2" r="2.6" class="vz-pt-bg"/><circle cx="67.4" cy="60.8" r="2.6" class="vz-pt-bg"/><circle cx="55.5" cy="58.8" r="2.6" class="vz-pt-bg"/><circle cx="35.1" cy="52.7" r="2.6" class="vz-pt-bg"/><circle cx="48.7" cy="56.8" r="2.6" class="vz-pt-bg"/><circle cx="45.3" cy="44.6" r="2.6" class="vz-pt-bg"/><circle cx="38.5" cy="24.2" r="2.6" class="vz-pt-bg"/><circle cx="33.4" cy="22.2" r="2.6" class="vz-pt-bg"/><circle cx="35.1" cy="20.2" r="2.6" class="vz-pt-bg"/><circle cx="35.1" cy="48.6" r="2.6" class="vz-pt-bg"/><circle cx="31.7" cy="22.2" r="2.6" class="vz-pt-bg"/><circle cx="33.4" cy="18.1" r="2.6" class="vz-pt-bg"/><circle cx="149.0" cy="56.8" r="4.4" class="vz-pt"><title>VGGT: J_min 0.70, Φ 0.77</title></circle><circle cx="138.8" cy="115.7" r="4.4" class="vz-pt"><title>DA3 (video): J_min 0.64, Φ 0.48</title></circle><circle cx="137.1" cy="103.5" r="4.4" class="vz-pt"><title>ViGeo: J_min 0.63, Φ 0.54</title></circle><circle cx="133.7" cy="121.8" r="4.4" class="vz-pt"><title>GemDepth: J_min 0.61, Φ 0.45</title></circle><circle cx="123.5" cy="117.8" r="4.4" class="vz-pt"><title>DVD v1.1: J_min 0.55, Φ 0.47</title></circle><circle cx="113.3" cy="103.5" r="4.4" class="vz-pt"><title>ChronoDepth: J_min 0.49, Φ 0.54</title></circle><circle cx="113.3" cy="107.6" r="4.4" class="vz-pt"><title>MonST3R: J_min 0.49, Φ 0.52</title></circle><circle cx="81.0" cy="103.5" r="4.4" class="vz-pt"><title>Video-DA: J_min 0.30, Φ 0.54</title></circle><circle cx="74.2" cy="97.4" r="4.4" class="vz-pt"><title>DepthCrafter: J_min 0.26, Φ 0.57</title></circle><circle cx="64.0" cy="95.4" r="4.4" class="vz-pt"><title>RollingDepth: J_min 0.20, Φ 0.58</title></circle></svg></figure><figure class="vz-mini"><figcaption><b>Relative pose</b><span>n&#8201;=&#8201;10</span></figcaption><svg class="vz" viewBox="0 0 210 156" role="img" aria-label="Relative pose: 10 evaluations, none in the golden zone"><rect x="30" y="10" width="170" height="122" class="vz-plot"/><rect x="157.5" y="10" width="42.5" height="28.5" class="vz-gz"/><text x="178.8" y="28.2" class="vz-gzn" text-anchor="middle">0</text><line x1="157.5" x2="157.5" y1="10" y2="132" class="vz-thr"/><line x1="30" x2="200" y1="38.5" y2="38.5" class="vz-thr"/><text x="30.0" y="146" class="vz-tick" text-anchor="middle">0</text><text x="157.5" y="146" class="vz-tick" text-anchor="middle">.75</text><text x="200.0" y="146" class="vz-tick" text-anchor="middle">1</text><text x="25" y="136.0" class="vz-tick" text-anchor="end">.4</text><text x="25" y="42.5" class="vz-tick" text-anchor="end">.86</text><text x="25" y="14.0" class="vz-tick" text-anchor="end">1</text><circle cx="150.7" cy="75.1" r="2.6" class="vz-pt-bg"/><circle cx="149.0" cy="105.6" r="2.6" class="vz-pt-bg"/><circle cx="147.3" cy="99.5" r="2.6" class="vz-pt-bg"/><circle cx="140.5" cy="93.4" r="2.6" class="vz-pt-bg"/><circle cx="135.4" cy="97.4" r="2.6" class="vz-pt-bg"/><circle cx="123.5" cy="103.5" r="2.6" class="vz-pt-bg"/><circle cx="116.7" cy="91.3" r="2.6" class="vz-pt-bg"/><circle cx="111.6" cy="79.1" r="2.6" class="vz-pt-bg"/><circle cx="101.4" cy="52.7" r="2.6" class="vz-pt-bg"/><circle cx="89.5" cy="83.2" r="2.6" class="vz-pt-bg"/><circle cx="149.0" cy="56.8" r="2.6" class="vz-pt-bg"/><circle cx="138.8" cy="115.7" r="2.6" class="vz-pt-bg"/><circle cx="137.1" cy="103.5" r="2.6" class="vz-pt-bg"/><circle cx="133.7" cy="121.8" r="2.6" class="vz-pt-bg"/><circle cx="123.5" cy="117.8" r="2.6" class="vz-pt-bg"/><circle cx="113.3" cy="103.5" r="2.6" class="vz-pt-bg"/><circle cx="113.3" cy="107.6" r="2.6" class="vz-pt-bg"/><circle cx="81.0" cy="103.5" r="2.6" class="vz-pt-bg"/><circle cx="74.2" cy="97.4" r="2.6" class="vz-pt-bg"/><circle cx="64.0" cy="95.4" r="2.6" class="vz-pt-bg"/><circle cx="193.2" cy="73.0" r="2.6" class="vz-pt-bg"/><circle cx="191.5" cy="64.9" r="2.6" class="vz-pt-bg"/><circle cx="191.5" cy="69.0" r="2.6" class="vz-pt-bg"/><circle cx="188.1" cy="69.0" r="2.6" class="vz-pt-bg"/><circle cx="188.1" cy="77.1" r="2.6" class="vz-pt-bg"/><circle cx="186.4" cy="64.9" r="2.6" class="vz-pt-bg"/><circle cx="181.3" cy="79.1" r="2.6" class="vz-pt-bg"/><circle cx="177.9" cy="85.2" r="2.6" class="vz-pt-bg"/><circle cx="177.9" cy="111.7" r="2.6" class="vz-pt-bg"/><circle cx="164.3" cy="60.8" r="2.6" class="vz-pt-bg"/><circle cx="152.4" cy="87.3" r="2.6" class="vz-pt-bg"/><circle cx="126.9" cy="87.3" r="2.6" class="vz-pt-bg"/><circle cx="103.1" cy="40.5" r="2.6" class="vz-pt-bg"/><circle cx="118.4" cy="50.7" r="2.6" class="vz-pt-bg"/><circle cx="67.4" cy="56.8" r="2.6" class="vz-pt-bg"/><circle cx="104.8" cy="62.9" r="2.6" class="vz-pt-bg"/><circle cx="96.3" cy="87.3" r="2.6" class="vz-pt-bg"/><circle cx="99.7" cy="66.9" r="2.6" class="vz-pt-bg"/><circle cx="50.4" cy="26.3" r="2.6" class="vz-pt-bg"/><circle cx="89.5" cy="60.8" r="2.6" class="vz-pt-bg"/><circle cx="92.9" cy="79.1" r="2.6" class="vz-pt-bg"/><circle cx="53.8" cy="14.1" r="2.6" class="vz-pt-bg"/><circle cx="50.4" cy="18.1" r="2.6" class="vz-pt-bg"/><circle cx="69.1" cy="81.2" r="2.6" class="vz-pt-bg"/><circle cx="67.4" cy="60.8" r="2.6" class="vz-pt-bg"/><circle cx="55.5" cy="58.8" r="2.6" class="vz-pt-bg"/><circle cx="35.1" cy="52.7" r="2.6" class="vz-pt-bg"/><circle cx="48.7" cy="56.8" r="2.6" class="vz-pt-bg"/><circle cx="45.3" cy="44.6" r="2.6" class="vz-pt-bg"/><circle cx="38.5" cy="24.2" r="2.6" class="vz-pt-bg"/><circle cx="33.4" cy="22.2" r="2.6" class="vz-pt-bg"/><circle cx="35.1" cy="20.2" r="2.6" class="vz-pt-bg"/><circle cx="35.1" cy="48.6" r="2.6" class="vz-pt-bg"/><circle cx="31.7" cy="22.2" r="2.6" class="vz-pt-bg"/><circle cx="33.4" cy="18.1" r="2.6" class="vz-pt-bg"/><circle cx="94.6" cy="36.4" r="4.4" class="vz-pt"><title>DA3: J_min 0.38, Φ 0.87</title></circle><circle cx="92.9" cy="28.3" r="4.4" class="vz-pt"><title>Reloc3R: J_min 0.37, Φ 0.91</title></circle><circle cx="87.8" cy="24.2" r="4.4" class="vz-pt"><title>Pi3X: J_min 0.34, Φ 0.93</title></circle><circle cx="87.8" cy="28.3" r="4.4" class="vz-pt"><title>VGGT: J_min 0.34, Φ 0.91</title></circle><circle cx="84.4" cy="18.1" r="4.4" class="vz-pt"><title>MASt3R: J_min 0.32, Φ 0.96</title></circle><circle cx="77.6" cy="28.3" r="4.4" class="vz-pt"><title>CUT3R: J_min 0.28, Φ 0.91</title></circle><circle cx="74.2" cy="20.2" r="4.4" class="vz-pt"><title>Fast3R: J_min 0.26, Φ 0.95</title></circle><circle cx="70.8" cy="26.3" r="4.4" class="vz-pt"><title>MUSt3R: J_min 0.24, Φ 0.92</title></circle><circle cx="57.2" cy="16.1" r="4.4" class="vz-pt"><title>DUSt3R: J_min 0.16, Φ 0.97</title></circle><circle cx="43.6" cy="38.5" r="4.4" class="vz-pt"><title>MonST3R: J_min 0.08, Φ 0.86</title></circle></svg></figure><figure class="vz-mini"><figcaption><b>Regular VQA</b><span>n&#8201;=&#8201;12</span></figcaption><svg class="vz" viewBox="0 0 210 156" role="img" aria-label="Regular VQA: 12 evaluations, none in the golden zone"><rect x="30" y="10" width="170" height="122" class="vz-plot"/><rect x="157.5" y="10" width="42.5" height="28.5" class="vz-gz"/><text x="178.8" y="28.2" class="vz-gzn" text-anchor="middle">0</text><line x1="157.5" x2="157.5" y1="10" y2="132" class="vz-thr"/><line x1="30" x2="200" y1="38.5" y2="38.5" class="vz-thr"/><text x="30.0" y="146" class="vz-tick" text-anchor="middle">0</text><text x="157.5" y="146" class="vz-tick" text-anchor="middle">.75</text><text x="200.0" y="146" class="vz-tick" text-anchor="middle">1</text><text x="25" y="136.0" class="vz-tick" text-anchor="end">.4</text><text x="25" y="42.5" class="vz-tick" text-anchor="end">.86</text><text x="25" y="14.0" class="vz-tick" text-anchor="end">1</text><circle cx="150.7" cy="75.1" r="2.6" class="vz-pt-bg"/><circle cx="149.0" cy="105.6" r="2.6" class="vz-pt-bg"/><circle cx="147.3" cy="99.5" r="2.6" class="vz-pt-bg"/><circle cx="140.5" cy="93.4" r="2.6" class="vz-pt-bg"/><circle cx="135.4" cy="97.4" r="2.6" class="vz-pt-bg"/><circle cx="123.5" cy="103.5" r="2.6" class="vz-pt-bg"/><circle cx="116.7" cy="91.3" r="2.6" class="vz-pt-bg"/><circle cx="111.6" cy="79.1" r="2.6" class="vz-pt-bg"/><circle cx="101.4" cy="52.7" r="2.6" class="vz-pt-bg"/><circle cx="89.5" cy="83.2" r="2.6" class="vz-pt-bg"/><circle cx="149.0" cy="56.8" r="2.6" class="vz-pt-bg"/><circle cx="138.8" cy="115.7" r="2.6" class="vz-pt-bg"/><circle cx="137.1" cy="103.5" r="2.6" class="vz-pt-bg"/><circle cx="133.7" cy="121.8" r="2.6" class="vz-pt-bg"/><circle cx="123.5" cy="117.8" r="2.6" class="vz-pt-bg"/><circle cx="113.3" cy="103.5" r="2.6" class="vz-pt-bg"/><circle cx="113.3" cy="107.6" r="2.6" class="vz-pt-bg"/><circle cx="81.0" cy="103.5" r="2.6" class="vz-pt-bg"/><circle cx="74.2" cy="97.4" r="2.6" class="vz-pt-bg"/><circle cx="64.0" cy="95.4" r="2.6" class="vz-pt-bg"/><circle cx="193.2" cy="73.0" r="2.6" class="vz-pt-bg"/><circle cx="191.5" cy="64.9" r="2.6" class="vz-pt-bg"/><circle cx="191.5" cy="69.0" r="2.6" class="vz-pt-bg"/><circle cx="188.1" cy="69.0" r="2.6" class="vz-pt-bg"/><circle cx="188.1" cy="77.1" r="2.6" class="vz-pt-bg"/><circle cx="186.4" cy="64.9" r="2.6" class="vz-pt-bg"/><circle cx="181.3" cy="79.1" r="2.6" class="vz-pt-bg"/><circle cx="177.9" cy="85.2" r="2.6" class="vz-pt-bg"/><circle cx="177.9" cy="111.7" r="2.6" class="vz-pt-bg"/><circle cx="164.3" cy="60.8" r="2.6" class="vz-pt-bg"/><circle cx="152.4" cy="87.3" r="2.6" class="vz-pt-bg"/><circle cx="94.6" cy="36.4" r="2.6" class="vz-pt-bg"/><circle cx="92.9" cy="28.3" r="2.6" class="vz-pt-bg"/><circle cx="87.8" cy="24.2" r="2.6" class="vz-pt-bg"/><circle cx="87.8" cy="28.3" r="2.6" class="vz-pt-bg"/><circle cx="84.4" cy="18.1" r="2.6" class="vz-pt-bg"/><circle cx="77.6" cy="28.3" r="2.6" class="vz-pt-bg"/><circle cx="74.2" cy="20.2" r="2.6" class="vz-pt-bg"/><circle cx="70.8" cy="26.3" r="2.6" class="vz-pt-bg"/><circle cx="57.2" cy="16.1" r="2.6" class="vz-pt-bg"/><circle cx="43.6" cy="38.5" r="2.6" class="vz-pt-bg"/><circle cx="69.1" cy="81.2" r="2.6" class="vz-pt-bg"/><circle cx="67.4" cy="60.8" r="2.6" class="vz-pt-bg"/><circle cx="55.5" cy="58.8" r="2.6" class="vz-pt-bg"/><circle cx="35.1" cy="52.7" r="2.6" class="vz-pt-bg"/><circle cx="48.7" cy="56.8" r="2.6" class="vz-pt-bg"/><circle cx="45.3" cy="44.6" r="2.6" class="vz-pt-bg"/><circle cx="38.5" cy="24.2" r="2.6" class="vz-pt-bg"/><circle cx="33.4" cy="22.2" r="2.6" class="vz-pt-bg"/><circle cx="35.1" cy="20.2" r="2.6" class="vz-pt-bg"/><circle cx="35.1" cy="48.6" r="2.6" class="vz-pt-bg"/><circle cx="31.7" cy="22.2" r="2.6" class="vz-pt-bg"/><circle cx="33.4" cy="18.1" r="2.6" class="vz-pt-bg"/><circle cx="126.9" cy="87.3" r="4.4" class="vz-pt"><title>Qwen3-VL 8B: J_min 0.57, Φ 0.62</title></circle><circle cx="103.1" cy="40.5" r="4.4" class="vz-pt"><title>Qwen3-VL 2B: J_min 0.43, Φ 0.85</title></circle><circle cx="118.4" cy="50.7" r="4.4" class="vz-pt"><title>Cosmos Reason2 8B: J_min 0.52, Φ 0.80</title></circle><circle cx="67.4" cy="56.8" r="4.4" class="vz-pt"><title>Cosmos Reason2 2B: J_min 0.22, Φ 0.77</title></circle><circle cx="104.8" cy="62.9" r="4.4" class="vz-pt"><title>InternVL 3.5 14B: J_min 0.44, Φ 0.74</title></circle><circle cx="96.3" cy="87.3" r="4.4" class="vz-pt"><title>InternVL 3.5 1B: J_min 0.39, Φ 0.62</title></circle><circle cx="99.7" cy="66.9" r="4.4" class="vz-pt"><title>DeepSeek-VL2 4.5B: J_min 0.41, Φ 0.72</title></circle><circle cx="50.4" cy="26.3" r="4.4" class="vz-pt"><title>DeepSeek-VL2 1.0B: J_min 0.12, Φ 0.92</title></circle><circle cx="89.5" cy="60.8" r="4.4" class="vz-pt"><title>PaliGemma 2 10B: J_min 0.35, Φ 0.75</title></circle><circle cx="92.9" cy="79.1" r="4.4" class="vz-pt"><title>PaliGemma 2 3B: J_min 0.37, Φ 0.66</title></circle><circle cx="53.8" cy="14.1" r="4.4" class="vz-pt"><title>Florence 2 0.77B: J_min 0.14, Φ 0.98</title></circle><circle cx="50.4" cy="18.1" r="4.4" class="vz-pt"><title>Florence 2 0.23B: J_min 0.12, Φ 0.96</title></circle></svg></figure><figure class="vz-mini"><figcaption><b>In-context VQA</b><span>n&#8201;=&#8201;12</span></figcaption><svg class="vz" viewBox="0 0 210 156" role="img" aria-label="In-context VQA: 12 evaluations, none in the golden zone"><rect x="30" y="10" width="170" height="122" class="vz-plot"/><rect x="157.5" y="10" width="42.5" height="28.5" class="vz-gz"/><text x="178.8" y="28.2" class="vz-gzn" text-anchor="middle">0</text><line x1="157.5" x2="157.5" y1="10" y2="132" class="vz-thr"/><line x1="30" x2="200" y1="38.5" y2="38.5" class="vz-thr"/><text x="30.0" y="146" class="vz-tick" text-anchor="middle">0</text><text x="157.5" y="146" class="vz-tick" text-anchor="middle">.75</text><text x="200.0" y="146" class="vz-tick" text-anchor="middle">1</text><text x="25" y="136.0" class="vz-tick" text-anchor="end">.4</text><text x="25" y="42.5" class="vz-tick" text-anchor="end">.86</text><text x="25" y="14.0" class="vz-tick" text-anchor="end">1</text><circle cx="150.7" cy="75.1" r="2.6" class="vz-pt-bg"/><circle cx="149.0" cy="105.6" r="2.6" class="vz-pt-bg"/><circle cx="147.3" cy="99.5" r="2.6" class="vz-pt-bg"/><circle cx="140.5" cy="93.4" r="2.6" class="vz-pt-bg"/><circle cx="135.4" cy="97.4" r="2.6" class="vz-pt-bg"/><circle cx="123.5" cy="103.5" r="2.6" class="vz-pt-bg"/><circle cx="116.7" cy="91.3" r="2.6" class="vz-pt-bg"/><circle cx="111.6" cy="79.1" r="2.6" class="vz-pt-bg"/><circle cx="101.4" cy="52.7" r="2.6" class="vz-pt-bg"/><circle cx="89.5" cy="83.2" r="2.6" class="vz-pt-bg"/><circle cx="149.0" cy="56.8" r="2.6" class="vz-pt-bg"/><circle cx="138.8" cy="115.7" r="2.6" class="vz-pt-bg"/><circle cx="137.1" cy="103.5" r="2.6" class="vz-pt-bg"/><circle cx="133.7" cy="121.8" r="2.6" class="vz-pt-bg"/><circle cx="123.5" cy="117.8" r="2.6" class="vz-pt-bg"/><circle cx="113.3" cy="103.5" r="2.6" class="vz-pt-bg"/><circle cx="113.3" cy="107.6" r="2.6" class="vz-pt-bg"/><circle cx="81.0" cy="103.5" r="2.6" class="vz-pt-bg"/><circle cx="74.2" cy="97.4" r="2.6" class="vz-pt-bg"/><circle cx="64.0" cy="95.4" r="2.6" class="vz-pt-bg"/><circle cx="193.2" cy="73.0" r="2.6" class="vz-pt-bg"/><circle cx="191.5" cy="64.9" r="2.6" class="vz-pt-bg"/><circle cx="191.5" cy="69.0" r="2.6" class="vz-pt-bg"/><circle cx="188.1" cy="69.0" r="2.6" class="vz-pt-bg"/><circle cx="188.1" cy="77.1" r="2.6" class="vz-pt-bg"/><circle cx="186.4" cy="64.9" r="2.6" class="vz-pt-bg"/><circle cx="181.3" cy="79.1" r="2.6" class="vz-pt-bg"/><circle cx="177.9" cy="85.2" r="2.6" class="vz-pt-bg"/><circle cx="177.9" cy="111.7" r="2.6" class="vz-pt-bg"/><circle cx="164.3" cy="60.8" r="2.6" class="vz-pt-bg"/><circle cx="152.4" cy="87.3" r="2.6" class="vz-pt-bg"/><circle cx="94.6" cy="36.4" r="2.6" class="vz-pt-bg"/><circle cx="92.9" cy="28.3" r="2.6" class="vz-pt-bg"/><circle cx="87.8" cy="24.2" r="2.6" class="vz-pt-bg"/><circle cx="87.8" cy="28.3" r="2.6" class="vz-pt-bg"/><circle cx="84.4" cy="18.1" r="2.6" class="vz-pt-bg"/><circle cx="77.6" cy="28.3" r="2.6" class="vz-pt-bg"/><circle cx="74.2" cy="20.2" r="2.6" class="vz-pt-bg"/><circle cx="70.8" cy="26.3" r="2.6" class="vz-pt-bg"/><circle cx="57.2" cy="16.1" r="2.6" class="vz-pt-bg"/><circle cx="43.6" cy="38.5" r="2.6" class="vz-pt-bg"/><circle cx="126.9" cy="87.3" r="2.6" class="vz-pt-bg"/><circle cx="103.1" cy="40.5" r="2.6" class="vz-pt-bg"/><circle cx="118.4" cy="50.7" r="2.6" class="vz-pt-bg"/><circle cx="67.4" cy="56.8" r="2.6" class="vz-pt-bg"/><circle cx="104.8" cy="62.9" r="2.6" class="vz-pt-bg"/><circle cx="96.3" cy="87.3" r="2.6" class="vz-pt-bg"/><circle cx="99.7" cy="66.9" r="2.6" class="vz-pt-bg"/><circle cx="50.4" cy="26.3" r="2.6" class="vz-pt-bg"/><circle cx="89.5" cy="60.8" r="2.6" class="vz-pt-bg"/><circle cx="92.9" cy="79.1" r="2.6" class="vz-pt-bg"/><circle cx="53.8" cy="14.1" r="2.6" class="vz-pt-bg"/><circle cx="50.4" cy="18.1" r="2.6" class="vz-pt-bg"/><circle cx="69.1" cy="81.2" r="4.4" class="vz-pt"><title>Qwen3-VL 8B: J_min 0.23, Φ 0.65</title></circle><circle cx="67.4" cy="60.8" r="4.4" class="vz-pt"><title>Qwen3-VL 2B: J_min 0.22, Φ 0.75</title></circle><circle cx="55.5" cy="58.8" r="4.4" class="vz-pt"><title>InternVL 3.5 14B: J_min 0.15, Φ 0.76</title></circle><circle cx="35.1" cy="52.7" r="4.4" class="vz-pt"><title>InternVL 3.5 1B: J_min 0.03, Φ 0.79</title></circle><circle cx="48.7" cy="56.8" r="4.4" class="vz-pt"><title>Cosmos Reason2 8B: J_min 0.11, Φ 0.77</title></circle><circle cx="45.3" cy="44.6" r="4.4" class="vz-pt"><title>Cosmos Reason2 2B: J_min 0.09, Φ 0.83</title></circle><circle cx="38.5" cy="24.2" r="4.4" class="vz-pt"><title>DeepSeek-VL2 4.5B: J_min 0.05, Φ 0.93</title></circle><circle cx="33.4" cy="22.2" r="4.4" class="vz-pt"><title>DeepSeek-VL2 1.0B: J_min 0.02, Φ 0.94</title></circle><circle cx="35.1" cy="20.2" r="4.4" class="vz-pt"><title>PaliGemma 2 10B: J_min 0.03, Φ 0.95</title></circle><circle cx="35.1" cy="48.6" r="4.4" class="vz-pt"><title>PaliGemma 2 3B: J_min 0.03, Φ 0.81</title></circle><circle cx="31.7" cy="22.2" r="4.4" class="vz-pt"><title>Florence 2 0.77B: J_min 0.01, Φ 0.94</title></circle><circle cx="33.4" cy="18.1" r="4.4" class="vz-pt"><title>Florence 2 0.23B: J_min 0.02, Φ 0.96</title></circle></svg></figure></div>
+      <p class="vz-minicap">&#8594; &#119973;<sub>min</sub> &#183; &#8593; &Phi; &#183; <span class="vz-gzk">gold</span> = both thresholds &#183; grey = other tasks</p>
+
+      <hr class="vz-hr">
+      <p class="vz-key"><span class="vz-key-lab">Colour key</span><span><i class="k-neg"></i>fragile / drops</span><span><i class="k-pos"></i>robust / gains</span><span><i class="k-q"></i>quality</span></p>
+      <div class="vz-grid">
+        <article class="vz-row">
+          <div class="vz-text vz-qa">
+            <span class="vz-tag" aria-hidden="true">Q2</span><h3 class="vz-qq">Which phase change hurts models most?</h3>
+            <span class="vz-tag is-a" aria-hidden="true">A</span><p class="vz-aa">Going into or out of Interaction</p>
+            <p class="vz-claim">Every tracker (<b>11 of 11</b>) is least steady there. So are <b>15 of 20</b> depth models, going from Clutter into Interaction.</p>
+            <p class="vz-take">Close-range video-depth error also grows <b>2.0&#8211;4.4&times;</b> during Interaction, where the D435 depth itself may be less reliable.</p>
+          </div>
+          <figure class="vz-fig"><figcaption class="vz-figcap">Phase robustness &Phi; by transition &#183; 11 trackers</figcaption><div class="vz-chart"><svg class="vz" viewBox="0 0 360 150" role="img" aria-label="Phase robustness of the 11 trackers: transitions through Interaction 0.21 to 0.55, Clutter to Clean 0.73 to 0.98"><line x1="100.0" x2="100.0" y1="24" y2="116" class="vz-gridl"/><text x="100.0" y="131" class="vz-tick" text-anchor="middle">0</text><line x1="162.0" x2="162.0" y1="24" y2="116" class="vz-gridl"/><text x="162.0" y="131" class="vz-tick" text-anchor="middle">0.25</text><line x1="224.0" x2="224.0" y1="24" y2="116" class="vz-gridl"/><text x="224.0" y="131" class="vz-tick" text-anchor="middle">0.5</text><line x1="286.0" x2="286.0" y1="24" y2="116" class="vz-gridl"/><text x="286.0" y="131" class="vz-tick" text-anchor="middle">0.75</text><line x1="348.0" x2="348.0" y1="24" y2="116" class="vz-gridl"/><text x="348.0" y="131" class="vz-tick" text-anchor="middle">1</text><line x1="313.3" x2="313.3" y1="18" y2="116" class="vz-thr"/><text x="313.3" y="14" class="vz-tick" text-anchor="middle">0.86</text><text x="348" y="146" class="vz-tick" text-anchor="end">phase robustness &Phi; &#8594;</text><rect x="143.1" y="42" width="102.3" height="24" rx="12" class="vz-band-neg"/><text x="90" y="58" class="vz-lab" text-anchor="end">via Interaction</text><circle cx="204.2" cy="54" r="5.5" class="vz-dot-neg"><title>SAM 2 Long: Φ = 0.42</title></circle><circle cx="214.1" cy="54" r="5.5" class="vz-dot-neg"><title>SAM 2: Φ = 0.46</title></circle><circle cx="214.1" cy="54" r="5.5" class="vz-dot-neg"><title>DAM4SAM: Φ = 0.46</title></circle><circle cx="206.6" cy="54" r="5.5" class="vz-dot-neg"><title>EdgeTAM: Φ = 0.43</title></circle><circle cx="196.7" cy="54" r="5.5" class="vz-dot-neg"><title>Cutie: Φ = 0.39</title></circle><circle cx="206.6" cy="54" r="5.5" class="vz-dot-neg"><title>SAM 2++: Φ = 0.43</title></circle><circle cx="204.2" cy="54" r="5.5" class="vz-dot-neg"><title>XMem: Φ = 0.42</title></circle><circle cx="209.1" cy="54" r="5.5" class="vz-dot-neg"><title>MiTS: Φ = 0.44</title></circle><circle cx="152.1" cy="54" r="5.5" class="vz-dot-neg"><title>SAM 3.1 (box): Φ = 0.21</title></circle><circle cx="236.4" cy="54" r="5.5" class="vz-dot-neg"><title>GSAM2: Φ = 0.55</title></circle><circle cx="171.9" cy="54" r="5.5" class="vz-dot-neg"><title>SAM 3.1 (text): Φ = 0.29</title></circle><circle cx="199.2" cy="54" r="5.5" class="vz-dot-neg"><title>SAM 2 Long: Φ = 0.40</title></circle><circle cx="219.0" cy="54" r="5.5" class="vz-dot-neg"><title>SAM 2: Φ = 0.48</title></circle><circle cx="211.6" cy="54" r="5.5" class="vz-dot-neg"><title>DAM4SAM: Φ = 0.45</title></circle><circle cx="211.6" cy="54" r="5.5" class="vz-dot-neg"><title>EdgeTAM: Φ = 0.45</title></circle><circle cx="189.3" cy="54" r="5.5" class="vz-dot-neg"><title>Cutie: Φ = 0.36</title></circle><circle cx="219.0" cy="54" r="5.5" class="vz-dot-neg"><title>SAM 2++: Φ = 0.48</title></circle><circle cx="184.3" cy="54" r="5.5" class="vz-dot-neg"><title>XMem: Φ = 0.34</title></circle><circle cx="176.9" cy="54" r="5.5" class="vz-dot-neg"><title>MiTS: Φ = 0.31</title></circle><circle cx="152.1" cy="54" r="5.5" class="vz-dot-neg"><title>SAM 3.1 (box): Φ = 0.21</title></circle><circle cx="224.0" cy="54" r="5.5" class="vz-dot-neg"><title>GSAM2: Φ = 0.50</title></circle><circle cx="186.8" cy="54" r="5.5" class="vz-dot-neg"><title>SAM 3.1 (text): Φ = 0.35</title></circle><text x="194.2" y="37" class="vz-val" text-anchor="middle">0.21&#8211;0.55</text><rect x="272.0" y="86" width="80.0" height="24" rx="12" class="vz-band-pos"/><text x="90" y="102" class="vz-lab" text-anchor="end">Clutter &#8596; Clean</text><circle cx="333.1" cy="98" r="5.5" class="vz-dot-pos"><title>SAM 2 Long: Φ = 0.94</title></circle><circle cx="338.1" cy="98" r="5.5" class="vz-dot-pos"><title>SAM 2: Φ = 0.96</title></circle><circle cx="330.6" cy="98" r="5.5" class="vz-dot-pos"><title>DAM4SAM: Φ = 0.93</title></circle><circle cx="333.1" cy="98" r="5.5" class="vz-dot-pos"><title>EdgeTAM: Φ = 0.94</title></circle><circle cx="325.7" cy="98" r="5.5" class="vz-dot-pos"><title>Cutie: Φ = 0.91</title></circle><circle cx="343.0" cy="98" r="5.5" class="vz-dot-pos"><title>SAM 2++: Φ = 0.98</title></circle><circle cx="318.2" cy="98" r="5.5" class="vz-dot-pos"><title>XMem: Φ = 0.88</title></circle><circle cx="281.0" cy="98" r="5.5" class="vz-dot-pos"><title>MiTS: Φ = 0.73</title></circle><circle cx="330.6" cy="98" r="5.5" class="vz-dot-pos"><title>SAM 3.1 (box): Φ = 0.93</title></circle><circle cx="330.6" cy="98" r="5.5" class="vz-dot-pos"><title>GSAM2: Φ = 0.93</title></circle><circle cx="338.1" cy="98" r="5.5" class="vz-dot-pos"><title>SAM 3.1 (text): Φ = 0.96</title></circle><text x="266.0" y="102" class="vz-val" text-anchor="end">0.73&#8211;0.98</text></svg></div></figure>
+        </article>
+        <article class="vz-row">
+          <div class="vz-text vz-qa">
+            <span class="vz-tag" aria-hidden="true">Q3</span><h3 class="vz-qq">Is the highest-quality model also the most robust?</h3>
+            <span class="vz-tag is-a" aria-hidden="true">A</span><p class="vz-aa">Usually not</p>
+            <p class="vz-claim">In <b>5 of 6</b> tasks, the best model and the steadiest model are different. Only in video depth is one model, VGGT, both.</p>
+            <p class="vz-take">Steady does not mean good: Florence 2 has &Phi;&nbsp;&#8805;&nbsp;0.94 but &#119973;<sub>min</sub>&nbsp;&#8804;&nbsp;0.14.</p>
+          </div>
+          <figure class="vz-fig"><figcaption class="vz-figcap">Best quality vs most robust model, per task</figcaption><div class="vz-chart"><div class="vz-leads"><div class="vz-lead vz-leadhead"><span class="vz-tn"></span><span>best quality &#119973;<sub>min</sub></span><span></span><span>most robust &Phi;</span></div><div class="vz-lead"><span class="vz-tn">Image depth</span><span class="vz-chip q">Metric3D V2 <em>0.71</em></span><span class="vz-ne">&#8800;</span><span class="vz-chip r">HyDen <em>0.79</em></span></div><div class="vz-lead is-same"><span class="vz-tn">Video depth</span><span class="vz-chip q">VGGT <em>0.70</em></span><span class="vz-ne">=</span><span class="vz-chip r">VGGT <em>0.77</em></span></div><div class="vz-lead"><span class="vz-tn">Tracking</span><span class="vz-chip q">SAM 2 Long <em>0.96</em></span><span class="vz-ne">&#8800;</span><span class="vz-chip r">GSAM2 <em>0.75</em></span></div><div class="vz-lead"><span class="vz-tn">Relative pose</span><span class="vz-chip q">DA3 <em>0.38</em></span><span class="vz-ne">&#8800;</span><span class="vz-chip r">DUSt3R <em>0.97</em></span></div><div class="vz-lead"><span class="vz-tn">Regular VQA</span><span class="vz-chip q">Qwen3-VL 8B <em>0.57</em></span><span class="vz-ne">&#8800;</span><span class="vz-chip r">Florence 2 0.77B <em>0.98</em></span></div><div class="vz-lead"><span class="vz-tn">In-context VQA</span><span class="vz-chip q">Qwen3-VL 8B <em>0.23</em></span><span class="vz-ne">&#8800;</span><span class="vz-chip r">Florence 2 0.23B <em>0.96</em></span></div></div></div></figure>
+        </article>
+        <article class="vz-row">
+          <div class="vz-text vz-qa">
+            <span class="vz-tag" aria-hidden="true">Q4</span><h3 class="vz-qq">Does the same camera change affect VLMs and trackers alike?</h3>
+            <span class="vz-tag is-a" aria-hidden="true">A</span><p class="vz-aa">No</p>
+            <p class="vz-claim">Switching to the head-mounted camera helps <b>all 12</b> VLMs, but only <b>5 of 11</b> trackers; 4 get worse and 2 do not change.</p>
+            <p class="vz-take">Both tasks are scored on the very same Interaction videos.</p>
+          </div>
+          <figure class="vz-fig"><figcaption class="vz-figcap">&#916; quality, head-mounted &#8722; exocentric view</figcaption><div class="vz-chart"><svg class="vz" viewBox="0 0 462 186" role="img" aria-label="Change in quality when switching to the head-mounted view: all 12 VLMs improve by 0.01 to 0.15; trackers 5 up, 4 down, 2 unchanged"><line x1="40" x2="458" y1="28.0" y2="28.0" class="vz-gridl"/><text x="36" y="31.5" class="vz-tick" text-anchor="end">+0.15</text><line x1="40" x2="458" y1="56.0" y2="56.0" class="vz-gridl"/><text x="36" y="59.5" class="vz-tick" text-anchor="end">+0.10</text><line x1="40" x2="458" y1="84.0" y2="84.0" class="vz-gridl"/><text x="36" y="87.5" class="vz-tick" text-anchor="end">+0.05</text><line x1="40" x2="458" y1="112.0" y2="112.0" class="vz-axis"/><text x="36" y="115.5" class="vz-tick" text-anchor="end">0</text><line x1="40" x2="458" y1="140.0" y2="140.0" class="vz-gridl"/><text x="36" y="143.5" class="vz-tick" text-anchor="end">-0.05</text><rect x="46.0" y="28.0" width="13.2" height="84.0" rx="2.5" class="vz-bar-pos"><title>Cosmos Reason2 8B: +0.15</title></rect><rect x="62.8" y="39.2" width="13.2" height="72.8" rx="2.5" class="vz-bar-pos"><title>Qwen3-VL 2B: +0.13</title></rect><rect x="79.6" y="44.8" width="13.2" height="67.2" rx="2.5" class="vz-bar-pos"><title>Qwen3-VL 8B: +0.12</title></rect><rect x="96.4" y="44.8" width="13.2" height="67.2" rx="2.5" class="vz-bar-pos"><title>Cosmos Reason2 2B: +0.12</title></rect><rect x="113.2" y="44.8" width="13.2" height="67.2" rx="2.5" class="vz-bar-pos"><title>DeepSeek-VL2 4.5B: +0.12</title></rect><rect x="130.0" y="50.4" width="13.2" height="61.6" rx="2.5" class="vz-bar-pos"><title>InternVL 3.5 14B: +0.11</title></rect><rect x="146.8" y="72.8" width="13.2" height="39.2" rx="2.5" class="vz-bar-pos"><title>DeepSeek-VL2 1.0B: +0.07</title></rect><rect x="163.6" y="72.8" width="13.2" height="39.2" rx="2.5" class="vz-bar-pos"><title>PaliGemma 2 10B: +0.07</title></rect><rect x="180.4" y="72.8" width="13.2" height="39.2" rx="2.5" class="vz-bar-pos"><title>PaliGemma 2 3B: +0.07</title></rect><rect x="197.2" y="89.6" width="13.2" height="22.4" rx="2.5" class="vz-bar-pos"><title>Florence 2 0.23B: +0.04</title></rect><rect x="214.0" y="100.8" width="13.2" height="11.2" rx="2.5" class="vz-bar-pos"><title>InternVL 3.5 1B: +0.02</title></rect><rect x="230.8" y="106.4" width="13.2" height="5.6" rx="2.5" class="vz-bar-pos"><title>Florence 2 0.77B: +0.01</title></rect><rect x="269.6" y="72.8" width="13.2" height="39.2" rx="2.5" class="vz-bar-pos"><title>GSAM2: +0.07</title></rect><rect x="286.4" y="95.2" width="13.2" height="16.8" rx="2.5" class="vz-bar-pos"><title>SAM 3.1 (box): +0.03</title></rect><rect x="303.2" y="100.8" width="13.2" height="11.2" rx="2.5" class="vz-bar-pos"><title>XMem: +0.02</title></rect><rect x="320.0" y="100.8" width="13.2" height="11.2" rx="2.5" class="vz-bar-pos"><title>SAM 3.1 (text): +0.02</title></rect><rect x="336.8" y="106.4" width="13.2" height="5.6" rx="2.5" class="vz-bar-pos"><title>Cutie: +0.01</title></rect><rect x="353.6" y="110.5" width="13.2" height="3" rx="1.5" class="vz-bar-mute"><title>SAM 2 Long: no change</title></rect><rect x="370.4" y="110.5" width="13.2" height="3" rx="1.5" class="vz-bar-mute"><title>DAM4SAM: no change</title></rect><rect x="387.2" y="112.0" width="13.2" height="5.6" rx="2.5" class="vz-bar-neg"><title>EdgeTAM: -0.01</title></rect><rect x="404.0" y="112.0" width="13.2" height="5.6" rx="2.5" class="vz-bar-neg"><title>MiTS: -0.01</title></rect><rect x="420.8" y="112.0" width="13.2" height="11.2" rx="2.5" class="vz-bar-neg"><title>SAM 2: -0.02</title></rect><rect x="437.6" y="112.0" width="13.2" height="33.6" rx="2.5" class="vz-bar-neg"><title>SAM 2++: -0.06</title></rect><text x="146.8" y="164" class="vz-lab" text-anchor="middle">12 VLMs</text><text x="146.8" y="179" class="vz-tick" text-anchor="middle">all up, +0.01 to +0.15</text><text x="362.0" y="164" class="vz-lab" text-anchor="middle">11 trackers</text><text x="362.0" y="179" class="vz-tick" text-anchor="middle">5 up &#183; 4 down &#183; 2 same</text></svg></div></figure>
+        </article>
+        <article class="vz-row">
+          <div class="vz-text vz-qa">
+            <span class="vz-tag" aria-hidden="true">Q5</span><h3 class="vz-qq">Does the prompt change a tracker&#8217;s robustness?</h3>
+            <span class="vz-tag is-a" aria-hidden="true">A</span><p class="vz-aa">Yes</p>
+            <p class="vz-claim">The same tracker, SAM 3.1, is steadier with a text prompt (&Phi;&nbsp;<b>0.62</b>) than with a box (<b>0.50</b>).</p>
+            <p class="vz-take">Text-prompted GSAM2 is the steadiest tracker (&Phi;&nbsp;=&nbsp;0.75). A score only makes sense together with the prompt used.</p>
+          </div>
+          <figure class="vz-fig"><figcaption class="vz-figcap">Phase robustness &Phi; by prompt</figcaption><div class="vz-chart"><svg class="vz" viewBox="0 0 360 146" role="img" aria-label="SAM 3.1 phase robustness rises from 0.50 with box prompts to 0.62 with text prompts; GSAM2 with text reaches 0.75"><defs><marker id="vzarr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="vz-arrowhead"/></marker></defs><line x1="100.0" x2="100.0" y1="22" y2="112" class="vz-gridl"/><text x="100.0" y="127" class="vz-tick" text-anchor="middle">0</text><line x1="162.0" x2="162.0" y1="22" y2="112" class="vz-gridl"/><text x="162.0" y="127" class="vz-tick" text-anchor="middle">0.25</text><line x1="224.0" x2="224.0" y1="22" y2="112" class="vz-gridl"/><text x="224.0" y="127" class="vz-tick" text-anchor="middle">0.5</text><line x1="286.0" x2="286.0" y1="22" y2="112" class="vz-gridl"/><text x="286.0" y="127" class="vz-tick" text-anchor="middle">0.75</text><line x1="348.0" x2="348.0" y1="22" y2="112" class="vz-gridl"/><text x="348.0" y="127" class="vz-tick" text-anchor="middle">1</text><line x1="313.3" x2="313.3" y1="16" y2="112" class="vz-thr"/><text x="313.3" y="12" class="vz-tick" text-anchor="middle">0.86</text><text x="348" y="142" class="vz-tick" text-anchor="end">phase robustness &Phi; &#8594;</text><text x="90" y="52" class="vz-lab" text-anchor="end">SAM 3.1</text><text x="90" y="92" class="vz-lab" text-anchor="end">GSAM2</text><line x1="232.0" x2="243.8" y1="48" y2="48" class="vz-arrow" marker-end="url(#vzarr)"/><circle cx="224.0" cy="48" r="7" class="vz-dot-neg"><title>SAM 3.1, box prompt: Φ = 0.50</title></circle><text x="212.0" y="52" class="vz-val" text-anchor="end">box 0.50</text><circle cx="253.8" cy="48" r="7" class="vz-dot-pos"><title>SAM 3.1, text prompt: Φ = 0.62</title></circle><text x="253.8" y="35" class="vz-val" text-anchor="middle">text 0.62</text><circle cx="286.0" cy="88" r="7" class="vz-dot-pos"><title>GSAM2, text prompt: Φ = 0.75</title></circle><text x="274.0" y="92" class="vz-val" text-anchor="end">text 0.75</text></svg></div></figure>
+        </article>
+        <article class="vz-row is-wide">
+          <div class="vz-text vz-qa">
+            <span class="vz-tag" aria-hidden="true">Q6</span><h3 class="vz-qq">Does a well-formed box mean a correct one?</h3>
+            <span class="vz-tag is-a" aria-hidden="true">A</span><p class="vz-aa">No</p>
+            <p class="vz-claim">The best VLM, Qwen3-VL 8B, returns a well-formed box every time, but only <b>21.5%</b> of its boxes land on the target (IoU&nbsp;&#8805;&nbsp;0.5).</p>
+            <p class="vz-take">7 of 12 VLMs return a well-formed box at least 90% of the time. On regular grounding questions, the best VLM reaches 59.3%. Each model answers 5,999 in-context attribute questions.</p>
+          </div>
+          <figure class="vz-fig"><figcaption class="vz-figcap">In-context attribute questions &#183; 12 VLMs</figcaption><div class="vz-chart"><div class="vz-bars"><div class="vz-br vz-brhead"><span class="nm"></span><span class="trk-key"><i class="kq"></i>correct (Acc@0.5) <i class="kv"></i>well-formed box <i class="k90"></i>90%</span><span class="val">correct / well-formed</span></div><div class="vz-br" title="Qwen3-VL 8B: well-formed box 100.00%, correct 21.5%"><span class="nm">Qwen3-VL 8B</span><span class="trk"><i class="v" style="width:100.00%"></i><i class="q" style="width:21.45%"></i><b class="t90"></b></span><span class="val"><b>21.5%</b> <s>/ 100%</s></span></div><div class="vz-br" title="InternVL 3.5 14B: well-formed box 100.00%, correct 10.2%"><span class="nm">InternVL 3.5 14B</span><span class="trk"><i class="v" style="width:100.00%"></i><i class="q" style="width:10.24%"></i><b class="t90"></b></span><span class="val"><b>10.2%</b> <s>/ 100%</s></span></div><div class="vz-br" title="Cosmos Reason2 8B: well-formed box 99.98%, correct 12.4%"><span class="nm">Cosmos Reason2 8B</span><span class="trk"><i class="v" style="width:99.98%"></i><i class="q" style="width:12.37%"></i><b class="t90"></b></span><span class="val"><b>12.4%</b> <s>/ &gt;99%</s></span></div><div class="vz-br" title="InternVL 3.5 1B: well-formed box 99.98%, correct 2.0%"><span class="nm">InternVL 3.5 1B</span><span class="trk"><i class="v" style="width:99.98%"></i><i class="q" style="width:2.00%"></i><b class="t90"></b></span><span class="val"><b>2.0%</b> <s>/ &gt;99%</s></span></div><div class="vz-br" title="Qwen3-VL 2B: well-formed box 98.37%, correct 19.0%"><span class="nm">Qwen3-VL 2B</span><span class="trk"><i class="v" style="width:98.37%"></i><i class="q" style="width:18.95%"></i><b class="t90"></b></span><span class="val"><b>19.0%</b> <s>/ 98%</s></span></div><div class="vz-br" title="Cosmos Reason2 2B: well-formed box 90.52%, correct 8.3%"><span class="nm">Cosmos Reason2 2B</span><span class="trk"><i class="v" style="width:90.52%"></i><i class="q" style="width:8.27%"></i><b class="t90"></b></span><span class="val"><b>8.3%</b> <s>/ 91%</s></span></div><div class="vz-br" title="DeepSeek-VL2 Tiny: well-formed box 90.07%, correct 0.8%"><span class="nm">DeepSeek-VL2 Tiny</span><span class="trk"><i class="v" style="width:90.07%"></i><i class="q" style="width:0.77%"></i><b class="t90"></b></span><span class="val"><b>0.8%</b> <s>/ 90%</s></span></div><div class="vz-br" title="DeepSeek-VL2: well-formed box 57.86%, correct 4.8%"><span class="nm">DeepSeek-VL2</span><span class="trk"><i class="v" style="width:57.86%"></i><i class="q" style="width:4.77%"></i><b class="t90"></b></span><span class="val"><b>4.8%</b> <s>/ 58%</s></span></div><div class="vz-br" title="PaliGemma 2 3B: well-formed box 41.36%, correct 3.9%"><span class="nm">PaliGemma 2 3B</span><span class="trk"><i class="v" style="width:41.36%"></i><i class="q" style="width:3.85%"></i><b class="t90"></b></span><span class="val"><b>3.9%</b> <s>/ 41%</s></span></div><div class="vz-br" title="PaliGemma 2 10B: well-formed box 34.57%, correct 3.7%"><span class="nm">PaliGemma 2 10B</span><span class="trk"><i class="v" style="width:34.57%"></i><i class="q" style="width:3.70%"></i><b class="t90"></b></span><span class="val"><b>3.7%</b> <s>/ 35%</s></span></div><div class="vz-br" title="Florence 2 0.77B: well-formed box 27.39%, correct 1.3%"><span class="nm">Florence 2 0.77B</span><span class="trk"><i class="v" style="width:27.39%"></i><i class="q" style="width:1.28%"></i><b class="t90"></b></span><span class="val"><b>1.3%</b> <s>/ 27%</s></span></div><div class="vz-br" title="Florence 2 0.23B: well-formed box 20.94%, correct 1.5%"><span class="nm">Florence 2 0.23B</span><span class="trk"><i class="v" style="width:20.94%"></i><i class="q" style="width:1.52%"></i><b class="t90"></b></span><span class="val"><b>1.5%</b> <s>/ 21%</s></span></div></div></div></figure>
+        </article>
       </div>
 
-      <div class="result-block">
-        <div class="result-eyebrow"><span class="rb-dot"></span>In-context VQA exposes a bottleneck</div>
-        <div class="content">
-          <p>
-            <b>Seven of twelve</b> VLMs return a syntactically valid box on &ge;&nbsp;90% of in-context
-            questions &mdash; yet the best accuracy is <b>21.5% Acc@0.5</b>, against <b>59.3%</b> for the same
-            questions asked in text. Returning a valid box does not ensure correct localization; the gap
-            suggests difficulty matching a reference image to the target instance, though this evaluation
-            does not isolate the underlying cause.
-          </p>
-        </div>
+      <hr class="vz-hr">
+      <div class="vz-takeaways">
+        <div><span class="vz-n">1</span><span>Choose models <b>per task</b> and <b>per prompt</b>.</span></div>
+        <div><span class="vz-n">2</span><span>Read &Phi; <b>together with</b> &#119973;<sub>min</sub>.</span></div>
       </div>
-
-      <div class="result-block">
-        <div class="result-eyebrow"><span class="rb-dot"></span>&Phi; against &#119973;<sub>min</sub>, all 65 evaluations</div>
-        <figure class="paper-fig paper-fig-narrow">
-          <img src="./assets/images/phi_vs_jmin_scatter.webp"
-               alt="Scatter of phase robustness Phi against worst-phase quality J-min for all 65 zero-shot evaluations, grouped into per-task confidence ellipses. A golden zone in the top right marks Phi at or above 0.86 and J-min at or above 0.75, and it contains 0 of the 65 evaluations; relative-pose models cluster high on Phi but low on J-min, tracking models reach high J-min at low Phi, and in-context VQA clusters at the low-quality end."
-               decoding="async">
-          </figure>
-      <p class="fig-caption centered"><b>&Phi; vs. &#119973;<sub>min</sub>.</b> Each point is one of the 65 zero-shot evaluations, ringed by task.
-            Relative pose scores high on &Phi; but low on &#119973;<sub>min</sub>; tracking reaches high &#119973;<sub>min</sub> at low &Phi;;
-            in-context VQA clusters at the low-quality end. The thresholds are the ones chosen for the diagnostics.</p>
-      </div>
-
-      <div class="result-block">
-        <div class="result-eyebrow"><span class="rb-dot"></span>Robustness &ne; quality</div>
-        <div class="content">
-          <p>
-            Florence&nbsp;2 reaches <b>&Phi;&nbsp;=&nbsp;0.94&ndash;0.98</b> without ever leaving the quality
-            floor (<b>&#119973;<sub>min</sub>&nbsp;&le;&nbsp;0.14</b>). VGGT makes the opposite trade &mdash;
-            better quality (<b>&#119973;<sub>min</sub>&nbsp;=&nbsp;0.70</b>) but phase-sensitive
-            (&Phi;&nbsp;=&nbsp;0.77). A high &Phi; can simply mean uniformly bad. Read
-            <b>&#119973;<sub>min</sub></b> first, then screen with &Phi;.
-          </p>
-        </div>
-      </div>
-
-      <div class="result-block">
-        <div class="result-eyebrow"><span class="rb-dot"></span>The prompt is part of the model</div>
-        <div class="content">
-          <p>
-            SAM&nbsp;3.1 given box prompts is the <em>most</em> phase-sensitive tracker
-            (&Phi;&nbsp;=&nbsp;0.50) at solid quality (<b>&#119973;<sub>min</sub>&nbsp;=&nbsp;0.87</b>);
-            the same model given only a text label falls to
-            <b>&#119973;<sub>min</sub>&nbsp;=&nbsp;0.72</b>. Text-prompted GSAM2 trades the other way &mdash;
-            the steadiest tracker (&Phi;&nbsp;=&nbsp;0.75) at lower quality
-            (<b>&#119973;<sub>min</sub>&nbsp;=&nbsp;0.79</b>). Swapping a VQA prompt
-            from text to a reference image reshuffles the ranking behind Qwen3-VL&nbsp;8B. A score is only
-            interpretable alongside the prompting protocol that produced it.
-          </p>
-        </div>
-      </div>
-
+      <div class="vz-future"><span class="vz-fw-tag">Open question &#183; future work</span><span>Do &Phi; and &#119973;<sub>min</sub> correlate with manipulation success?</span></div>
     </div>
   </section>
 
   <!-- Code & Data -->
+  <!-- Abstract -->
+  
+
   <section class="section" id="resources">
     <div class="container is-max-desktop">
-      <h2 class="title is-3 royal-theme has-text-centered">Code &amp; Data</h2>
+      <h2 class="title is-3 royal-theme has-text-centered">Use RPX</h2>
       <div class="title-line"></div>
       <div class="resource-grid">
         <section class="resource-col">
@@ -842,6 +984,8 @@
              resource-col here (arXiv abs + PDF) once the posting is announced,
              alongside the real BibTeX in #citation. -->
       </div>
+      <p class="ext-note">The <a class="href-link" target="_blank" href="https://pypi.org/project/rpx-benchmark/">toolkit</a> registers 10 tasks; plug in your own models.</p>
+    
     </div>
   </section>
 
