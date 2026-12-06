@@ -29,7 +29,9 @@
   <meta name="citation_author"           content="Wang, Jikai">
   <meta name="citation_author"           content="Xiang, Yu">
   <meta name="citation_publication_date" content="2026">
-  <meta name="citation_online_date"      content="2026">
+  <meta name="citation_online_date"      content="2026/11/27">
+  <meta name="citation_arxiv_id"         content="2611.38184">
+  <meta name="citation_pdf_url"          content="https://arxiv.org/pdf/2611.38184">
   <meta name="citation_public_url"       content="https://irvlutd.github.io/RPX/">
   <meta name="citation_language"         content="en">
   <meta name="citation_keywords"         content="embodied perception; scene-state robustness; manipulation-aware evaluation; benchmark; depth estimation; multi-object tracking; visual question answering">
@@ -147,9 +149,13 @@
       }
     },
     "sameAs": [
+      "https://arxiv.org/abs/2611.38184",
       "https://github.com/IRVLUTD/RPX",
       "https://huggingface.co/datasets/IRVLUTD/RPX",
       "https://pypi.org/project/rpx-benchmark/"
+    ],
+    "identifier": [
+      { "@type": "PropertyValue", "propertyID": "arXiv", "value": "2611.38184" }
     ]
   }
   </script>
@@ -692,13 +698,11 @@
             <div class="column has-text-centered">
               <div class="publication-links">
 
-                <!-- arXiv submission is on hold; swap the href for the abs page and
-                     drop is-pending-btn once the posting is announced. Dataset lives
-                     in the Ready-to-use rail above, so it is not repeated here. -->
+                <!-- Dataset lives in the Ready-to-use rail above, so it is not repeated here. -->
                 <span class="link-block">
-                  <a href="#"
-                    class="external-link button is-normal is-rounded royal-theme-btn is-pending-btn">
-                    <span class="icon"><i class="ai ai-arxiv" aria-hidden="true"></i></span><span>arXiv &middot; coming soon</span>
+                  <a target="_blank" href="https://arxiv.org/abs/2611.38184"
+                    class="external-link button is-normal is-rounded royal-theme-btn">
+                    <span class="icon"><i class="ai ai-arxiv" aria-hidden="true"></i></span><span>arXiv</span>
                   </a>
                 </span>
                 <span class="link-block">
@@ -980,9 +984,17 @@
           </a>
         </section>
 
-        <!-- Paper column held back: the arXiv submission is on hold. Restore a
-             resource-col here (arXiv abs + PDF) once the posting is announced,
-             alongside the real BibTeX in #citation. -->
+        <section class="resource-col">
+          <header class="rc-head"><span class="rc-icon"><i class="ai ai-arxiv" aria-hidden="true"></i></span>Paper</header>
+          <a class="rc-chip" target="_blank" href="https://arxiv.org/abs/2611.38184">
+            <span class="rc-name">arXiv:2611.38184</span>
+            <span class="rc-sub">Abstract page &middot; cs.RO</span>
+          </a>
+          <a class="rc-chip" target="_blank" href="https://arxiv.org/pdf/2611.38184">
+            <span class="rc-name">PDF</span>
+            <span class="rc-sub">Full paper</span>
+          </a>
+        </section>
       </div>
       <p class="ext-note">The <a class="href-link" target="_blank" href="https://pypi.org/project/rpx-benchmark/">toolkit</a> registers 10 tasks; plug in your own models.</p>
     
@@ -994,14 +1006,17 @@
     <div class="container is-max-desktop">
       <h2 class="title is-3 royal-theme has-text-centered">BibTeX</h2>
       <div class="title-line"></div>
-      <p class="section-lede">Coming soon.</p>
-      <div class="bib-pending">
-        <span class="bib-pending-icon"><i class="fas fa-quote-right" aria-hidden="true"></i></span>
-        <p class="bib-pending-title">BibTeX coming soon</p>
-        <p class="bib-pending-sub">
-          The citation will be posted here once the paper is public.
-          In the meantime, please get in touch via <a class="href-link" href="#contact">Contact</a>.
-        </p>
+      <p class="section-lede">Please cite our work if it helps your research.</p>
+      <div class="bib-container">
+        <pre><button id="copy-btn" onclick="copyToClipboard()" aria-label="Copy BibTeX to clipboard" title="Copy BibTeX"><i class="fas fa-copy copy-highlight" aria-hidden="true"></i> <span class="copy-label">Copy</span></button><code>@misc{padalunkal2026rpx,
+      title={Same Scene, Different Story: Evaluating Robot Perception Across Scene Phases in the Wild}, 
+      author={Jishnu Jaykumar P and Itay Kadosh and Narendhiran Vijayakumar and Srinanditha Kamath and Sai Haneesh Allu and Govind Tyagi Rangappa and Animesh Maheshwari and Jikai Wang and Yu Xiang},
+      year={2026},
+      eprint={2611.38184},
+      archivePrefix={arXiv},
+      primaryClass={cs.RO},
+      url={https://arxiv.org/abs/2611.38184}, 
+}</code></pre>
       </div>
     </div>
   </section>
