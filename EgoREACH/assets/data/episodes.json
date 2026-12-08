@@ -1,0 +1,1579 @@
+[
+ {
+  "key": "web_garment_footwear_factory",
+  "environment": "Garment and footwear factory",
+  "domain": "Manufacturing & logistics",
+  "duration": 10.0,
+  "media": {
+   "rgb": "web_garment_footwear_factory_rgb.mp4",
+   "scene": "web_garment_footwear_factory_scene.mp4",
+   "depth": "web_garment_footwear_factory_depth.mp4"
+  },
+  "segments": [
+   {
+    "t0": 0.0,
+    "t1": 0.567,
+    "hands": "unspecified",
+    "parts": [
+     [
+      "a",
+      "guide"
+     ],
+     [
+      "o",
+      "fabric"
+     ],
+     [
+      "r",
+      "under"
+     ],
+     [
+      "o",
+      "the sewing machine needle"
+     ],
+     [
+      "n",
+      "while"
+     ],
+     [
+      "a",
+      "stitching"
+     ]
+    ]
+   },
+   {
+    "t0": 0.567,
+    "t1": 4.867,
+    "hands": "both",
+    "parts": [
+     [
+      "a",
+      "fold and adjust"
+     ],
+     [
+      "o",
+      "the fabric edge"
+     ],
+     [
+      "r",
+      "under"
+     ],
+     [
+      "o",
+      "the presser foot"
+     ],
+     [
+      "r",
+      "with"
+     ],
+     [
+      "o",
+      "both hands"
+     ]
+    ]
+   },
+   {
+    "t0": 4.867,
+    "t1": 6.967,
+    "hands": "unspecified",
+    "parts": [
+     [
+      "a",
+      "guide"
+     ],
+     [
+      "o",
+      "the fabric"
+     ],
+     [
+      "r",
+      "under"
+     ],
+     [
+      "o",
+      "the sewing needle"
+     ],
+     [
+      "n",
+      "while"
+     ],
+     [
+      "a",
+      "stitching"
+     ]
+    ]
+   },
+   {
+    "t0": 6.967,
+    "t1": 8.167,
+    "hands": "unspecified",
+    "parts": [
+     [
+      "a",
+      "reposition and adjust"
+     ],
+     [
+      "o",
+      "fabric edge"
+     ],
+     [
+      "r",
+      "under"
+     ],
+     [
+      "o",
+      "the presser foot"
+     ]
+    ]
+   },
+   {
+    "t0": 8.467,
+    "t1": 10.0,
+    "hands": "both",
+    "parts": [
+     [
+      "a",
+      "tuck and align"
+     ],
+     [
+      "o",
+      "the edge of the white padded garment"
+     ],
+     [
+      "r",
+      "under"
+     ],
+     [
+      "o",
+      "the sewing machine needle"
+     ],
+     [
+      "r",
+      "using"
+     ],
+     [
+      "o",
+      "both hands"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "key": "slide12_ep2",
+  "environment": "General manufacturing plant",
+  "domain": "Manufacturing & logistics",
+  "duration": 12.0,
+  "media": {
+   "rgb": "slide12_ep2_rgb.mp4",
+   "scene": "slide12_ep2_scene.mp4",
+   "depth": "slide12_ep2_depth.mp4"
+  },
+  "segments": [
+   {
+    "t0": 0.0,
+    "t1": 11.633,
+    "hands": "both",
+    "parts": [
+     [
+      "a",
+      "screw"
+     ],
+     [
+      "o",
+      "aerator cap"
+     ],
+     [
+      "r",
+      "onto"
+     ],
+     [
+      "o",
+      "spout of faucet body"
+     ],
+     [
+      "r",
+      "with"
+     ],
+     [
+      "o",
+      "right hand"
+     ],
+     [
+      "n",
+      "while"
+     ],
+     [
+      "a",
+      "holding"
+     ],
+     [
+      "o",
+      "faucet body"
+     ],
+     [
+      "r",
+      "with"
+     ],
+     [
+      "o",
+      "left hand"
+     ]
+    ]
+   },
+   {
+    "t0": 11.633,
+    "t1": 12.0,
+    "hands": "both",
+    "parts": [
+     [
+      "a",
+      "seat and align"
+     ],
+     [
+      "o",
+      "internal cartridge component"
+     ],
+     [
+      "r",
+      "into"
+     ],
+     [
+      "o",
+      "faucet spout"
+     ],
+     [
+      "r",
+      "with"
+     ],
+     [
+      "o",
+      "right hand"
+     ],
+     [
+      "n",
+      "while"
+     ],
+     [
+      "a",
+      "holding"
+     ],
+     [
+      "o",
+      "faucet body"
+     ],
+     [
+      "r",
+      "with"
+     ],
+     [
+      "o",
+      "left hand"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "key": "web_jewellery_workshop",
+  "environment": "Jewelry workshop",
+  "domain": "Craft & small-batch",
+  "duration": 10.0,
+  "media": {
+   "rgb": "web_jewellery_workshop_rgb.mp4",
+   "scene": "web_jewellery_workshop_scene.mp4",
+   "depth": "web_jewellery_workshop_depth.mp4"
+  },
+  "segments": [
+   {
+    "t0": 0.0,
+    "t1": 3.667,
+    "hands": "both",
+    "parts": [
+     [
+      "a",
+      "thread"
+     ],
+     [
+      "o",
+      "cylindrical part"
+     ],
+     [
+      "r",
+      "onto"
+     ],
+     [
+      "o",
+      "dark wire"
+     ],
+     [
+      "r",
+      "using"
+     ],
+     [
+      "o",
+      "both hands"
+     ]
+    ]
+   },
+   {
+    "t0": 3.667,
+    "t1": 7.667,
+    "hands": "both",
+    "parts": [
+     [
+      "a",
+      "position and align"
+     ],
+     [
+      "o",
+      "wire"
+     ],
+     [
+      "r",
+      "into"
+     ],
+     [
+      "o",
+      "clamp slot"
+     ],
+     [
+      "r",
+      "with"
+     ],
+     [
+      "o",
+      "both hands"
+     ]
+    ]
+   },
+   {
+    "t0": 7.667,
+    "t1": 10.0,
+    "hands": "both",
+    "parts": [
+     [
+      "a",
+      "manipulate and tension"
+     ],
+     [
+      "o",
+      "thread strands"
+     ],
+     [
+      "r",
+      "around"
+     ],
+     [
+      "o",
+      "wire core"
+     ],
+     [
+      "r",
+      "with"
+     ],
+     [
+      "o",
+      "both hands"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "key": "web_woodworking_workshop",
+  "environment": "Woodworking workshop",
+  "domain": "Craft & small-batch",
+  "duration": 10.0,
+  "media": {
+   "rgb": "web_woodworking_workshop_rgb.mp4",
+   "scene": "web_woodworking_workshop_scene.mp4",
+   "depth": "web_woodworking_workshop_depth.mp4"
+  },
+  "segments": [
+   {
+    "t0": 0.0,
+    "t1": 1.1,
+    "hands": "unspecified",
+    "parts": [
+     [
+      "a",
+      "pick up"
+     ],
+     [
+      "o",
+      "clear plastic squeeze bottle"
+     ],
+     [
+      "r",
+      "from"
+     ],
+     [
+      "o",
+      "table"
+     ]
+    ]
+   },
+   {
+    "t0": 1.1,
+    "t1": 6.2,
+    "hands": "unspecified",
+    "parts": [
+     [
+      "a",
+      "dispense"
+     ],
+     [
+      "o",
+      "glue"
+     ],
+     [
+      "r",
+      "into"
+     ],
+     [
+      "o",
+      "guitar nut slot"
+     ],
+     [
+      "r",
+      "using"
+     ],
+     [
+      "o",
+      "clear plastic squeeze bottle"
+     ]
+    ]
+   },
+   {
+    "t0": 6.5,
+    "t1": 10.0,
+    "hands": "unspecified",
+    "parts": [
+     [
+      "a",
+      "dispense"
+     ],
+     [
+      "o",
+      "glue"
+     ],
+     [
+      "r",
+      "into"
+     ],
+     [
+      "o",
+      "guitar nut slot"
+     ],
+     [
+      "r",
+      "using"
+     ],
+     [
+      "o",
+      "squeeze bottle"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "key": "web_hair_salon",
+  "environment": "Hair salon",
+  "domain": "Personal care",
+  "duration": 10.0,
+  "media": {
+   "rgb": "web_hair_salon_rgb.mp4",
+   "scene": "web_hair_salon_scene.mp4",
+   "depth": "web_hair_salon_depth.mp4"
+  },
+  "segments": [
+   {
+    "t0": 0.0,
+    "t1": 10.0,
+    "hands": "unspecified",
+    "parts": [
+     [
+      "a",
+      "trim and line"
+     ],
+     [
+      "o",
+      "the side hair and hairline"
+     ],
+     [
+      "r",
+      "near"
+     ],
+     [
+      "o",
+      "the temple"
+     ],
+     [
+      "r",
+      "with"
+     ],
+     [
+      "o",
+      "the electric clippers"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "key": "web_nail_studio",
+  "environment": "Nail studio",
+  "domain": "Personal care",
+  "duration": 10.0,
+  "media": {
+   "rgb": "web_nail_studio_rgb.mp4",
+   "scene": "web_nail_studio_scene.mp4",
+   "depth": "web_nail_studio_depth.mp4"
+  },
+  "segments": [
+   {
+    "t0": 0.0,
+    "t1": 0.367,
+    "hands": "unspecified",
+    "parts": [
+     [
+      "a",
+      "transfer"
+     ],
+     [
+      "o",
+      "nail clippers"
+     ],
+     [
+      "r",
+      "between"
+     ],
+     [
+      "o",
+      "hands"
+     ]
+    ]
+   },
+   {
+    "t0": 0.367,
+    "t1": 2.867,
+    "hands": "unspecified",
+    "parts": [
+     [
+      "a",
+      "align"
+     ],
+     [
+      "o",
+      "nail clippers"
+     ],
+     [
+      "r",
+      "on"
+     ],
+     [
+      "o",
+      "client's fingernail"
+     ]
+    ]
+   },
+   {
+    "t0": 2.867,
+    "t1": 4.567,
+    "hands": "unspecified",
+    "parts": [
+     [
+      "a",
+      "clip"
+     ],
+     [
+      "o",
+      "client's fingernail"
+     ],
+     [
+      "r",
+      "with"
+     ],
+     [
+      "o",
+      "nail clippers"
+     ]
+    ]
+   },
+   {
+    "t0": 4.567,
+    "t1": 6.567,
+    "hands": "unspecified",
+    "parts": [
+     [
+      "a",
+      "reposition"
+     ],
+     [
+      "o",
+      "nail clippers"
+     ],
+     [
+      "n",
+      "and"
+     ],
+     [
+      "a",
+      "trim"
+     ],
+     [
+      "o",
+      "edge of client's nail"
+     ]
+    ]
+   },
+   {
+    "t0": 6.567,
+    "t1": 8.867,
+    "hands": "unspecified",
+    "parts": [
+     [
+      "a",
+      "reposition"
+     ],
+     [
+      "o",
+      "nail clippers"
+     ],
+     [
+      "r",
+      "on"
+     ],
+     [
+      "o",
+      "client's fingernail"
+     ]
+    ]
+   },
+   {
+    "t0": 8.867,
+    "t1": 10.0,
+    "hands": "unspecified",
+    "parts": [
+     [
+      "a",
+      "clip"
+     ],
+     [
+      "o",
+      "client's fingernail"
+     ],
+     [
+      "r",
+      "with"
+     ],
+     [
+      "o",
+      "nail clippers"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "key": "slide12_ep3",
+  "environment": "Commercial kitchen",
+  "domain": "Food & beverage service",
+  "duration": 12.0,
+  "media": {
+   "rgb": "slide12_ep3_rgb.mp4",
+   "scene": "slide12_ep3_scene.mp4",
+   "depth": "slide12_ep3_depth.mp4"
+  },
+  "segments": [
+   {
+    "t0": 0.0,
+    "t1": 6.2,
+    "hands": "left",
+    "parts": [
+     [
+      "a",
+      "wipe"
+     ],
+     [
+      "r",
+      "around"
+     ],
+     [
+      "o",
+      "base of wok burner and handle"
+     ],
+     [
+      "r",
+      "with"
+     ],
+     [
+      "o",
+      "cloth"
+     ],
+     [
+      "r",
+      "using"
+     ],
+     [
+      "o",
+      "left hand"
+     ]
+    ]
+   },
+   {
+    "t0": 6.2,
+    "t1": 7.4,
+    "hands": "both",
+    "parts": [
+     [
+      "a",
+      "transfer"
+     ],
+     [
+      "o",
+      "cloth"
+     ],
+     [
+      "r",
+      "from"
+     ],
+     [
+      "o",
+      "left hand"
+     ],
+     [
+      "r",
+      "to"
+     ],
+     [
+      "o",
+      "right hand"
+     ]
+    ]
+   },
+   {
+    "t0": 9.4,
+    "t1": 12.0,
+    "hands": "both",
+    "parts": [
+     [
+      "a",
+      "scrub"
+     ],
+     [
+      "o",
+      "curved metal handle of stove"
+     ],
+     [
+      "r",
+      "with"
+     ],
+     [
+      "o",
+      "cloth"
+     ],
+     [
+      "r",
+      "using"
+     ],
+     [
+      "o",
+      "both hands"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "key": "web_takeout_street_food",
+  "environment": "Takeout and street food",
+  "domain": "Food & beverage service",
+  "duration": 10.0,
+  "media": {
+   "rgb": "web_takeout_street_food_rgb.mp4",
+   "scene": "web_takeout_street_food_scene.mp4",
+   "depth": "web_takeout_street_food_depth.mp4"
+  },
+  "segments": [
+   {
+    "t0": 0.0,
+    "t1": 1.833,
+    "hands": "both",
+    "parts": [
+     [
+      "a",
+      "grasp and align"
+     ],
+     [
+      "o",
+      "bamboo leaves"
+     ],
+     [
+      "r",
+      "with"
+     ],
+     [
+      "o",
+      "both hands"
+     ]
+    ]
+   },
+   {
+    "t0": 1.833,
+    "t1": 4.533,
+    "hands": "both",
+    "parts": [
+     [
+      "a",
+      "fold"
+     ],
+     [
+      "o",
+      "bamboo leaf"
+     ],
+     [
+      "r",
+      "into"
+     ],
+     [
+      "o",
+      "a cone shape"
+     ],
+     [
+      "r",
+      "using"
+     ],
+     [
+      "o",
+      "both hands"
+     ]
+    ]
+   },
+   {
+    "t0": 4.533,
+    "t1": 6.733,
+    "hands": "unspecified",
+    "parts": [
+     [
+      "a",
+      "scoop"
+     ],
+     [
+      "o",
+      "rice"
+     ],
+     [
+      "r",
+      "into"
+     ],
+     [
+      "o",
+      "bamboo leaf cone"
+     ],
+     [
+      "r",
+      "using"
+     ],
+     [
+      "o",
+      "metal spoon"
+     ]
+    ]
+   },
+   {
+    "t0": 6.733,
+    "t1": 8.933,
+    "hands": "right",
+    "parts": [
+     [
+      "a",
+      "place"
+     ],
+     [
+      "o",
+      "red dates"
+     ],
+     [
+      "r",
+      "into"
+     ],
+     [
+      "o",
+      "bamboo leaf cone"
+     ],
+     [
+      "r",
+      "with"
+     ],
+     [
+      "o",
+      "right hand"
+     ]
+    ]
+   },
+   {
+    "t0": 8.933,
+    "t1": 10.0,
+    "hands": "right",
+    "parts": [
+     [
+      "a",
+      "press and tamp"
+     ],
+     [
+      "o",
+      "filling"
+     ],
+     [
+      "r",
+      "inside"
+     ],
+     [
+      "o",
+      "bamboo leaf cone"
+     ],
+     [
+      "r",
+      "with"
+     ],
+     [
+      "o",
+      "right hand"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "key": "slide12_ep1",
+  "environment": "Appliance and electromechanical repair",
+  "domain": "Repair",
+  "duration": 12.0,
+  "media": {
+   "rgb": "slide12_ep1_rgb.mp4",
+   "scene": "slide12_ep1_scene.mp4",
+   "depth": "slide12_ep1_depth.mp4"
+  },
+  "segments": [
+   {
+    "t0": 0.0,
+    "t1": 2.967,
+    "hands": "right",
+    "parts": [
+     [
+      "a",
+      "unscrew"
+     ],
+     [
+      "o",
+      "grey plastic cap"
+     ],
+     [
+      "r",
+      "from"
+     ],
+     [
+      "o",
+      "pneumatic valve assembly"
+     ],
+     [
+      "r",
+      "using"
+     ],
+     [
+      "o",
+      "right hand"
+     ]
+    ]
+   },
+   {
+    "t0": 2.967,
+    "t1": 6.567,
+    "hands": "unspecified",
+    "parts": [
+     [
+      "a",
+      "align"
+     ],
+     [
+      "o",
+      "grey plastic cap"
+     ],
+     [
+      "r",
+      "with"
+     ],
+     [
+      "o",
+      "valve side connector port"
+     ]
+    ]
+   },
+   {
+    "t0": 6.567,
+    "t1": 10.767,
+    "hands": "unspecified",
+    "parts": [
+     [
+      "a",
+      "press"
+     ],
+     [
+      "o",
+      "grey plastic cap"
+     ],
+     [
+      "r",
+      "onto"
+     ],
+     [
+      "o",
+      "connector port of valve assembly"
+     ]
+    ]
+   },
+   {
+    "t0": 10.767,
+    "t1": 12.0,
+    "hands": "both",
+    "parts": [
+     [
+      "a",
+      "turn and inspect"
+     ],
+     [
+      "o",
+      "assembled valve component"
+     ],
+     [
+      "r",
+      "using"
+     ],
+     [
+      "o",
+      "both hands"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "key": "web_home",
+  "environment": "Home",
+  "domain": "Domestic",
+  "duration": 10.0,
+  "media": {
+   "rgb": "web_home_rgb.mp4",
+   "scene": "web_home_scene.mp4",
+   "depth": "web_home_depth.mp4"
+  },
+  "segments": [
+   {
+    "t0": 0.0,
+    "t1": 1.767,
+    "hands": "unspecified",
+    "parts": [
+     [
+      "a",
+      "reposition"
+     ],
+     [
+      "o",
+      "silver Allen wrench"
+     ],
+     [
+      "r",
+      "in"
+     ],
+     [
+      "o",
+      "screw socket"
+     ]
+    ]
+   },
+   {
+    "t0": 1.767,
+    "t1": 2.967,
+    "hands": "unspecified",
+    "parts": [
+     [
+      "a",
+      "rotate"
+     ],
+     [
+      "o",
+      "silver Allen wrench"
+     ],
+     [
+      "r",
+      "to"
+     ],
+     [
+      "a",
+      "tighten"
+     ],
+     [
+      "o",
+      "screw"
+     ]
+    ]
+   },
+   {
+    "t0": 2.967,
+    "t1": 4.167,
+    "hands": "unspecified",
+    "parts": [
+     [
+      "a",
+      "reposition"
+     ],
+     [
+      "o",
+      "silver Allen wrench"
+     ],
+     [
+      "r",
+      "in"
+     ],
+     [
+      "o",
+      "screw socket"
+     ]
+    ]
+   },
+   {
+    "t0": 4.167,
+    "t1": 5.267,
+    "hands": "unspecified",
+    "parts": [
+     [
+      "a",
+      "rotate"
+     ],
+     [
+      "o",
+      "silver Allen wrench"
+     ],
+     [
+      "r",
+      "to"
+     ],
+     [
+      "a",
+      "tighten"
+     ],
+     [
+      "o",
+      "screw"
+     ]
+    ]
+   },
+   {
+    "t0": 5.267,
+    "t1": 6.167,
+    "hands": "unspecified",
+    "parts": [
+     [
+      "a",
+      "reposition"
+     ],
+     [
+      "o",
+      "silver Allen wrench"
+     ],
+     [
+      "r",
+      "in"
+     ],
+     [
+      "o",
+      "screw socket"
+     ]
+    ]
+   },
+   {
+    "t0": 6.167,
+    "t1": 6.767,
+    "hands": "unspecified",
+    "parts": [
+     [
+      "a",
+      "rotate"
+     ],
+     [
+      "o",
+      "silver Allen wrench"
+     ],
+     [
+      "r",
+      "to"
+     ],
+     [
+      "a",
+      "tighten"
+     ],
+     [
+      "o",
+      "screw"
+     ]
+    ]
+   },
+   {
+    "t0": 6.767,
+    "t1": 8.067,
+    "hands": "unspecified",
+    "parts": [
+     [
+      "a",
+      "reposition"
+     ],
+     [
+      "o",
+      "silver Allen wrench"
+     ],
+     [
+      "r",
+      "in"
+     ],
+     [
+      "o",
+      "screw socket"
+     ]
+    ]
+   },
+   {
+    "t0": 8.067,
+    "t1": 9.167,
+    "hands": "unspecified",
+    "parts": [
+     [
+      "a",
+      "rotate"
+     ],
+     [
+      "o",
+      "silver Allen wrench"
+     ],
+     [
+      "r",
+      "to"
+     ],
+     [
+      "a",
+      "tighten"
+     ],
+     [
+      "o",
+      "screw"
+     ]
+    ]
+   },
+   {
+    "t0": 9.167,
+    "t1": 10.0,
+    "hands": "unspecified",
+    "parts": [
+     [
+      "a",
+      "reposition"
+     ],
+     [
+      "o",
+      "silver Allen wrench"
+     ],
+     [
+      "r",
+      "in"
+     ],
+     [
+      "o",
+      "screw socket"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "key": "web_produce_grocery_shop",
+  "environment": "Produce and grocery shop",
+  "domain": "Retail",
+  "duration": 10.0,
+  "media": {
+   "rgb": "web_produce_grocery_shop_rgb.mp4",
+   "scene": "web_produce_grocery_shop_scene.mp4",
+   "depth": "web_produce_grocery_shop_depth.mp4"
+  },
+  "segments": [
+   {
+    "t0": 0.0,
+    "t1": 0.267,
+    "hands": "unspecified",
+    "parts": [
+     [
+      "a",
+      "cut"
+     ],
+     [
+      "o",
+      "stem of garlic bulb"
+     ],
+     [
+      "r",
+      "using"
+     ],
+     [
+      "o",
+      "shears"
+     ]
+    ]
+   },
+   {
+    "t0": 0.267,
+    "t1": 1.267,
+    "hands": "unspecified",
+    "parts": [
+     [
+      "a",
+      "place"
+     ],
+     [
+      "o",
+      "trimmed garlic bulb"
+     ],
+     [
+      "r",
+      "onto"
+     ],
+     [
+      "o",
+      "red tray"
+     ]
+    ]
+   },
+   {
+    "t0": 1.267,
+    "t1": 2.267,
+    "hands": "left",
+    "parts": [
+     [
+      "a",
+      "pick up"
+     ],
+     [
+      "o",
+      "another garlic bulb"
+     ],
+     [
+      "r",
+      "with"
+     ],
+     [
+      "o",
+      "left hand"
+     ]
+    ]
+   },
+   {
+    "t0": 2.267,
+    "t1": 4.767,
+    "hands": "unspecified",
+    "parts": [
+     [
+      "a",
+      "trim"
+     ],
+     [
+      "o",
+      "root of garlic bulb"
+     ],
+     [
+      "r",
+      "using"
+     ],
+     [
+      "o",
+      "red-handled shears"
+     ]
+    ]
+   },
+   {
+    "t0": 4.767,
+    "t1": 5.367,
+    "hands": "unspecified",
+    "parts": [
+     [
+      "a",
+      "drop"
+     ],
+     [
+      "o",
+      "trimmed garlic bulb"
+     ],
+     [
+      "r",
+      "onto"
+     ],
+     [
+      "o",
+      "red tray"
+     ]
+    ]
+   },
+   {
+    "t0": 5.367,
+    "t1": 6.067,
+    "hands": "left",
+    "parts": [
+     [
+      "a",
+      "pick up"
+     ],
+     [
+      "o",
+      "garlic bulb"
+     ],
+     [
+      "r",
+      "from"
+     ],
+     [
+      "o",
+      "pile"
+     ],
+     [
+      "r",
+      "with"
+     ],
+     [
+      "o",
+      "left hand"
+     ]
+    ]
+   },
+   {
+    "t0": 6.067,
+    "t1": 10.0,
+    "hands": "unspecified",
+    "parts": [
+     [
+      "a",
+      "trim"
+     ],
+     [
+      "o",
+      "stem and roots of garlic bulb"
+     ],
+     [
+      "r",
+      "using"
+     ],
+     [
+      "o",
+      "red-handled shears"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "key": "web_auto_repair_garage",
+  "environment": "Auto repair garage",
+  "domain": "Automotive services",
+  "duration": 10.0,
+  "media": {
+   "rgb": "web_auto_repair_garage_rgb.mp4",
+   "scene": "web_auto_repair_garage_scene.mp4",
+   "depth": "web_auto_repair_garage_depth.mp4"
+  },
+  "segments": [
+   {
+    "t0": 0.0,
+    "t1": 7.9,
+    "hands": "unspecified",
+    "parts": [
+     [
+      "a",
+      "rub"
+     ],
+     [
+      "o",
+      "purple sanding block"
+     ],
+     [
+      "r",
+      "against"
+     ],
+     [
+      "o",
+      "orange sanding block"
+     ],
+     [
+      "r",
+      "over"
+     ],
+     [
+      "o",
+      "bucket"
+     ]
+    ]
+   },
+   {
+    "t0": 7.9,
+    "t1": 8.9,
+    "hands": "unspecified",
+    "parts": [
+     [
+      "a",
+      "adjust"
+     ],
+     [
+      "o",
+      "grip"
+     ],
+     [
+      "r",
+      "on"
+     ],
+     [
+      "o",
+      "orange sanding block"
+     ]
+    ]
+   },
+   {
+    "t0": 8.9,
+    "t1": 10.0,
+    "hands": "unspecified",
+    "parts": [
+     [
+      "a",
+      "rub"
+     ],
+     [
+      "o",
+      "orange sanding block"
+     ],
+     [
+      "r",
+      "against"
+     ],
+     [
+      "o",
+      "purple sanding block"
+     ],
+     [
+      "r",
+      "over"
+     ],
+     [
+      "o",
+      "bucket"
+     ]
+    ]
+   }
+  ]
+ }
+]
