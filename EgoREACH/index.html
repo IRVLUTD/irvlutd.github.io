@@ -8,6 +8,9 @@
   <meta property="og:title" content="EgoREACH: A Real-World Egocentric Dataset of Actions, Camera Trajectories, and 3D Hand Poses at Work">
   <meta property="og:image" content="assets/img/teaser.webp">
   <meta name="color-scheme" content="light dark">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/img/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
   <script>
     // Set the theme before first paint: the visitor's choice, else the system setting.
     (function () {
@@ -19,17 +22,21 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/style.css?v=20261208b">
+  <link rel="stylesheet" href="assets/css/style.css?v=20261208w">
 </head>
 <body>
 
 <nav class="topnav" id="topnav" aria-label="Page sections">
-  <a class="topnav-brand" href="#hero">EgoREACH</a>
+  <a class="topnav-brand" href="#hero" aria-label="EgoREACH, back to top">
+    <svg class="logo-mark" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14"/><g transform="translate(-1.2 1.9)"><path d="M31 17H17.5V47H31M17.5 32H29"/><path d="M36.5 47V17H43.5A7.5 7.5 0 0 1 43.5 32H36.5M43 32L51.2 47"/></g></svg>
+    <span class="logo-word">Ego<br>REACH</span>
+  </a>
   <div class="topnav-links">
     <a href="#abstract">Abstract</a>
     <a href="#dataset">Dataset</a>
     <a href="#episodes">Episodes</a>
     <a href="#pipeline">Pipeline</a>
+    <a href="#accuracy">Accuracy</a>
     <a href="#robot">Robot Learning</a>
     <a href="#bibtex">Citation</a>
   </div>
@@ -60,8 +67,8 @@
       <span>Justin Yue<sup>3</sup></span>
       <span><a href="https://research.nvidia.com/person/bowen-wen" target="_blank" rel="noopener">Bowen Wen</a><sup>4</sup></span>
       <span>Ziqian Wang<sup>5</sup></span>
-      <span>Kuan Fang<sup>2</sup></span>
-      <span>Hang Qiu<sup>3</sup></span>
+      <span><a href="https://kuanfang.github.io/" target="_blank" rel="noopener">Kuan Fang</a><sup>2</sup></span>
+      <span><a href="https://hangqiu.github.io/" target="_blank" rel="noopener">Hang Qiu</a><sup>3</sup></span>
       <span>Xiaochen Liu<sup>6</sup></span>
       <span><a href="https://yuxng.github.io" target="_blank" rel="noopener">Yu Xiang</a><sup>1</sup></span>
     </div>
@@ -126,17 +133,42 @@
       <div class="card"><h3>Who</h3><ul>
         <li><b>50+</b>jobs</li><li><b>14</b>SOC major groups</li><li><b>33</b>cities in 3 countries</li></ul></div>
     </div>
-    <figure>
-      <div class="frame"><img src="assets/img/dataset_stats.webp" alt="EgoREACH composition by domain, workplace type, task category, and job" width="2000" height="612" loading="lazy"></div>
-      <figcaption><b>EgoREACH composition and job-specific motion.</b> (a) Released hours by domain (inner ring) and workplace type (outer ring); (b) hours of the ten largest task categories; (c) wrist repetition by job.</figcaption>
-    </figure>
+    <div class="planet-block">
+      <div class="planet-stage">
+        <canvas id="planet" aria-label="Verb planet: 344 task verbs on a sphere, dot area proportional to hours, color by domain"></canvas>
+        <p class="planet-hint">drag to rotate &middot; hover a dot</p>
+      </div>
+      <div class="planet-side">
+        <h3>344 verbs, one planet</h3>
+        <p class="muted small">Each dot is a task verb: area = hours, color = its most frequent domain.</p>
+        <div class="planet-info" id="planet-info"></div>
+        <ul class="legend" id="planet-legend"></ul>
+      </div>
+    </div>
+
+    <div class="charts">
+      <div class="chart">
+        <h3>Hours by domain and workplace type</h3>
+        <p class="sub">Inner ring: 8 domains. Outer ring: 37 workplace types.</p>
+        <div class="donut-wrap">
+          <div class="donut-box"><svg id="donut" viewBox="-160 -160 320 320" role="img" aria-label="Released hours by domain and workplace type"></svg><div class="donut-center" id="donut-center"></div></div>
+          <ul class="legend" id="donut-legend"></ul>
+        </div>
+      </div>
+      <div class="chart">
+        <h3>Hours from domain to task category</h3>
+        <p class="sub">Band width = hours.</p>
+        <div class="sankey" id="sankey"></div>
+        <p class="sankey-info" id="sankey-info"></p>
+      </div>
+    </div>
   </div>
 </section>
 
 <section id="episodes">
   <div class="container">
     <h2>Episodes</h2>
-    <p class="text" style="text-align:center">Each episode comes with 3D hand poses, the camera trajectory and metric depth in one gravity-aligned metric frame, and time-aligned atomic-action descriptions.</p>
+    <p class="text" style="text-align:center">3D hands, camera trajectory and metric depth in one gravity-aligned frame, with atomic-action descriptions.</p>
     <div class="episode" id="episode">
       <div class="panel main"><video data-role="scene" muted playsinline preload="none"></video><span class="ptag">3D scene</span></div>
       <div class="panel"><video data-role="rgb" muted playsinline preload="none"></video></div>
@@ -159,23 +191,33 @@
         <video class="lazy" data-src="assets/video/pipeline.mp4" poster="assets/video/pipeline.webp" muted loop playsinline preload="none"
                aria-label="StereoREACH on one recording: input, hand branch, camera branch, graph optimization and output"></video>
       </div>
-      <figcaption><b>StereoREACH: automatic annotation of metric camera and hand motion.</b> In the graph diagrams, circles denote variables and squares denote factors.</figcaption>
+      <figcaption><b>StereoREACH</b> annotates metric camera and hand motion automatically. Circles: variables; squares: factors.</figcaption>
     </figure>
   </div>
 </section>
 
-<section id="robot">
+<section id="accuracy">
+  <div class="container">
+    <h2>Hand Accuracy against a Multi-Camera Reference</h2>
+    <p class="text">Against an independent multi-camera reference, StereoREACH reaches 15.7&nbsp;mm mean hand MPJPE, 27% lower than EgoHand. Monocular estimates fit the headset view, but an exocentric camera shows them at the wrong depth.</p>
+    <div class="tabs" id="s5-tabs" role="tablist" aria-label="Reference clips"></div>
+    <div class="s5-scroll">
+      <div class="s5" id="s5">
+        <div class="s5-head" id="s5-head"></div>
+        <div class="s5-stage">
+          <video muted loop playsinline preload="none" aria-label="Hand estimates of seven methods in the headset view (top) and an exocentric camera (bottom)"></video>
+          <span class="ptag">Headset view</span><span class="ptag r2">Exocentric view</span>
+        </div>
+      </div>
+    </div>
+    <p class="vla-cap">Left hand green, right hand blue, reference gray. Numbers: camera-frame MPJPE (0.5&nbsp;s mean).</p>
+  </div>
+</section>
+
+<section class="alt" id="robot">
   <div class="container">
     <h2>Robot Policy Learning from EgoREACH</h2>
-    <p class="text">We pretrain robot manipulation policies on human videos and fine-tune them on robot demonstrations. The policy follows the architecture and training recipe of VITRA: a PaliGemma-2 (3B) backbone with a diffusion-transformer action head that predicts the wrist poses and MANO joint angles of both hands. We compare a 60&nbsp;h subset of EgoREACH with EgoDex, using the same number of anchor frames (3.29M) and the same initialization, and also fine-tune the released VITRA-VLA-3B checkpoint, pretrained on about 1M episodes of human videos. Each model is fine-tuned on the same 100 teleoperated demonstrations per task and evaluated on six DexJoCo tasks, in the standard setting and with up to four unseen distractors. All three models perform comparably in the standard setting, but EgoREACH pretraining makes the policy more robust to unseen distractors: 38.3% average success, versus 30.5% for EgoDex and 29.6% for VITRA.</p>
-
-    <h3 class="sub">Same scene, three pretrained models</h3>
-    <div class="vla-row three" data-group="hammer3">
-      <div class="vla-clip"><video data-src="assets/video/vla_hammer3_vitra.mp4" poster="assets/video/vla_hammer3_vitra.webp" muted playsinline preload="none"></video><span class="ptag">VITRA</span><span class="ptag speed">4&times; speed</span></div>
-      <div class="vla-clip"><video data-src="assets/video/vla_hammer3_egodex.mp4" poster="assets/video/vla_hammer3_egodex.webp" muted playsinline preload="none"></video><span class="ptag">EgoDex</span><span class="ptag speed">4&times; speed</span></div>
-      <div class="vla-clip"><video data-src="assets/video/vla_hammer3_egoreach.mp4" poster="assets/video/vla_hammer3_egoreach.webp" muted playsinline preload="none"></video><span class="ptag">EgoREACH</span><span class="ptag speed">4&times; speed</span></div>
-    </div>
-    <p class="vla-cap"><b>Hammer with distractors.</b> A selected episode in which only the EgoREACH-pretrained policy succeeds. Over all 300 distractor episodes, hammer success is 34.0% (VITRA), 37.7% (EgoDex) and 62.3% (EgoREACH).</p>
+    <p class="text">A VITRA policy pretrained on 60&nbsp;h of EgoREACH and fine-tuned on 100 robot demonstrations per task performs on par with EgoDex pretraining and the released VITRA checkpoint in the standard setting, and is more robust to unseen distractors: 38.3% average success, versus 30.5% and 29.6%.</p>
 
     <h3 class="sub">Six DexJoCo tasks, without and with distractors</h3>
     <div class="tabs vla-tabs" id="vla-tabs" role="tablist" aria-label="DexJoCo tasks"></div>
@@ -186,6 +228,8 @@
     <p class="vla-cap" id="vla-instr"></p>
 
     <div class="tablecard">
+      <div class="vla-chart" id="vla-chart"></div>
+      <details class="vla-numbers"><summary>Show the table</summary>
       <table class="results">
         <thead>
           <tr class="group"><th></th><th colspan="3">Standard</th><th colspan="3">Distractors</th></tr>
@@ -201,12 +245,13 @@
           <tr class="mean"><td>Mean</td><td>58.7</td><td>60.0</td><td class="best">62.8</td><td>29.6</td><td>30.5</td><td class="best">38.3</td></tr>
         </tbody>
       </table>
-      <p class="cap"><b>Success rate (%) after fine-tuning on 100 robot demonstrations per task.</b> Standard: DexJoCo setting, 100 episodes. Distractors: up to four unseen distractors, the same 100 initial states as Standard, each with three independent distractor placements (300 episodes). EgoDex and EgoREACH share the initialization and recipe; VITRA is the released VITRA-VLA-3B checkpoint, pretrained on about 1M episodes. Bold marks the best model for each task within each condition.</p>
+      </details>
+      <p class="cap"><b>Success rate (%)</b> on six DexJoCo tasks; Distractors: up to four unseen objects.</p>
     </div>
   </div>
 </section>
 
-<section class="alt" id="bibtex">
+<section id="bibtex">
   <div class="container text">
     <h2>BibTeX</h2>
     <div class="bibtex">
@@ -226,6 +271,7 @@
   <div class="container">Intelligent Robotics and Vision Lab, The University of Texas at Dallas</div>
 </footer>
 
-<script src="assets/js/main.js?v=20261208b"></script>
+<script src="assets/js/main.js?v=20261208w"></script>
+<script src="assets/js/dataset.js?v=20261208w"></script>
 </body>
 </html>

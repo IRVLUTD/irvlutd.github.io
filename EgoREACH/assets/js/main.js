@@ -147,7 +147,6 @@
     }, { rootMargin: '150px 0px' }).observe(row);
     return { vs, restart, isShown: () => shown };
   }
-  rolloutGroup(document.querySelector('[data-group="hammer3"]'));
   const taskGroup = rolloutGroup(document.getElementById('vla-task'));
   const TASKS = [
     ['microwave', 'Microwave', 'Open the microwave door, place the food inside the microwave, close the door, and press the start button.'],
@@ -167,7 +166,7 @@
       v.poster = `assets/video/vla_${key}_${c}.webp`;
       if (v.src || taskGroup.isShown()) v.src = v.dataset.src;
     });
-    instr.innerHTML = `<b>${TASKS[k][1]}.</b> &ldquo;${text}&rdquo; EgoREACH-pretrained policy from the same initial state (episode 0 of the task, not chosen by outcome).`;
+    instr.innerHTML = `<b>${TASKS[k][1]}.</b> &ldquo;${text}&rdquo;`;  // EgoREACH-pretrained policy, episode 0 of the task in both settings
     vlaTabs.querySelectorAll('.tab').forEach((b, i) => b.setAttribute('aria-selected', String(i === k)));
     if (taskGroup.isShown()) taskGroup.restart();
   }
@@ -178,6 +177,91 @@
     vlaTabs.appendChild(b);
   });
   showTask(0);
+
+  // VLA success rates as columns: Standard above Distractors, tasks aligned, so the drop under distractors reads
+  // straight down. The numbers come from the results table (their single copy), which stays below in <details>.
+  (function vlaChart() {
+    const host = document.getElementById('vla-chart');
+    const table = document.querySelector('table.results');
+    if (!host || !table) return;
+    const MODELS = ['VITRA', 'EgoDex', 'EgoREACH'], CONDS = ['Standard', 'Distractors'];
+    const rows = [...table.tBodies[0].rows].map((tr) => ({
+      task: tr.cells[0].textContent.trim(), mean: tr.classList.contains('mean'),
+      v: [...tr.cells].slice(1).map((td) => ({ x: parseFloat(td.textContent), best: td.classList.contains('best') })),
+    }));
+    const panel = (ci) => `<div class="vp"><div class="vp-title">${CONDS[ci]}</div><div class="vp-plot">
+        <div class="vp-grid">${[100, 75, 50, 25, 0].map((t) => `<span style="bottom:${t}%" data-t="${t}"></span>`).join('')}</div>
+        ${rows.map((r, ri) => `<div class="vg${r.mean ? ' mean' : ''}" data-r="${ri}" style="--i:${ri + ci * 4}">${r.v.slice(3 * ci, 3 * ci + 3)
+          .map((c, m) => `<i class="vb m${m}" style="--h:${c.x / 100}"></i>`).join('')}</div>`).join('')}
+      </div></div>`;
+    host.innerHTML = `<div class="vc-head"><span class="vc-axis">Success rate (%)</span><span class="vc-legend">${MODELS
+      .map((m, i) => `<span><i class="m${i}"></i>${m}</span>`).join('')}</span></div>
+      ${panel(0)}${panel(1)}
+      <div class="vp-x">${rows.map((r) => `<span${r.mean ? ' class="mean"' : ''}>${r.task}</span>`).join('')}</div>
+      <div class="vc-read" aria-live="polite"></div>`;
+    const read = host.querySelector('.vc-read');
+    const show = (ri) => {
+      const r = rows[ri];
+      read.innerHTML = `<b>${r.task}</b>` + CONDS.map((c, ci) => `<span class="cond"><em>${c}</em>${r.v.slice(3 * ci, 3 * ci + 3)
+        .map((v, m) => `<span class="val${v.best ? ' best' : ''}"><i class="m${m}"></i>${v.x.toFixed(1)}</span>`).join('')}</span>`).join('');
+      host.classList.toggle('focus', !r.mean);
+      host.querySelectorAll('.vg').forEach((g) => g.classList.toggle('on', +g.dataset.r === ri));
+    };
+    const meanRow = rows.findIndex((r) => r.mean);
+    host.querySelectorAll('.vg').forEach((g) => {
+      g.addEventListener('mouseenter', () => show(+g.dataset.r));
+      g.addEventListener('mouseleave', () => show(meanRow));
+    });
+    show(meanRow);
+    new IntersectionObserver(([e], obs) => {
+      if (e.isIntersecting) { host.classList.add('shown'); obs.disconnect(); }
+    }, { threshold: 0.3 }).observe(host);
+  })();
+
+  // Hand accuracy clips: one 2 x 7 video per clip (no text in it); the header above each column gives the method and
+  // its camera-frame MPJPE at the current frame, from assets/data/s5.json.
+  (function s5() {
+    const box = document.getElementById('s5');
+    if (!box) return;
+    const vid = box.querySelector('video');
+    const head = document.getElementById('s5-head');
+    const tabs = document.getElementById('s5-tabs');
+    let data = null, cur = null, shown = false, cells = [];
+    const tick = () => {
+      if (!cur) return;
+      const k = Math.max(0, Math.min(cur.frames - 1, Math.floor(vid.currentTime * cur.fps)));
+      data.methods.forEach((m, j) => { const v = cur.mpjpe_mm[m][k]; cells[j].textContent = v == null ? '–' : `${Math.round(v)} mm`; });
+    };
+    (function loop() { if (shown && !vid.paused) tick(); requestAnimationFrame(loop); })();
+    vid.addEventListener('seeked', tick);
+    vid.addEventListener('loadeddata', tick);
+    const load = (i) => {
+      cur = data.clips[i];
+      vid.poster = 'assets/video/' + cur.media.replace('.mp4', '.webp');
+      vid.dataset.src = 'assets/video/' + cur.media;
+      if (shown || vid.getAttribute('src')) { vid.src = vid.dataset.src; vid.play().catch(() => {}); }
+      tabs.querySelectorAll('.tab').forEach((b, k) => b.setAttribute('aria-selected', String(k === i)));
+      vid.currentTime = 0;
+      tick();
+    };
+    fetch('assets/data/s5.json', { cache: 'no-cache' }).then((r) => r.json()).then((d) => {
+      data = d;
+      head.innerHTML = d.methods.map((m, j) => `<div class="s5-col${j === 0 ? ' ours' : ''}"><span>${m}</span><b>&ndash;</b></div>`).join('');
+      cells = [...head.querySelectorAll('b')];
+      d.clips.forEach((c, i) => {
+        const b = document.createElement('button');
+        b.className = 'tab'; b.type = 'button'; b.setAttribute('role', 'tab'); b.textContent = `Clip ${i + 1}`;
+        b.addEventListener('click', () => load(i));
+        tabs.appendChild(b);
+      });
+      load(0);
+    });
+    new IntersectionObserver(([e]) => {
+      shown = e.isIntersecting;
+      if (shown) { if (!vid.getAttribute('src') && vid.dataset.src) vid.src = vid.dataset.src; vid.play().catch(() => {}); }
+      else vid.pause();
+    }, { rootMargin: '200px 0px' }).observe(box);
+  })();
 
   const copy = document.getElementById('copy-bibtex');
   copy.addEventListener('click', async () => {
