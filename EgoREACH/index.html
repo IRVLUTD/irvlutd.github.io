@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>EgoREACH: A Real-World Egocentric Dataset of Actions, Camera Trajectories, and 3D Hand Poses at Work</title>
+  <meta name="description" content="EgoREACH is a large-scale egocentric dataset of workers performing their everyday jobs, with camera trajectories, 3D hand poses, and time-aligned atomic-action descriptions in a shared, gravity-aligned metric frame.">
+  <meta property="og:title" content="EgoREACH: A Real-World Egocentric Dataset of Actions, Camera Trajectories, and 3D Hand Poses at Work">
+  <meta property="og:image" content="assets/img/teaser.webp">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    // Set the theme before first paint: the visitor's choice, else the system setting.
+    (function () {
+      var t = localStorage.getItem('egoreach-theme');
+      if (!t) t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      document.documentElement.dataset.theme = t;
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css?v=20261208b">
+</head>
+<body>
+
+<nav class="topnav" id="topnav" aria-label="Page sections">
+  <a class="topnav-brand" href="#hero">EgoREACH</a>
+  <div class="topnav-links">
+    <a href="#abstract">Abstract</a>
+    <a href="#dataset">Dataset</a>
+    <a href="#episodes">Episodes</a>
+    <a href="#pipeline">Pipeline</a>
+    <a href="#robot">Robot Learning</a>
+    <a href="#bibtex">Citation</a>
+  </div>
+  <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch between light and dark mode" title="Light / dark mode">
+    <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+    <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+  </button>
+</nav>
+
+<section class="hero" id="hero">
+  <div class="stage" id="stage" aria-label="24 EgoREACH episodes; move the pointer to compare the video with the released 3D hand poses">
+    <video class="base" id="hero-mesh" muted playsinline preload="auto" poster="assets/video/hero_mesh.webp" src="assets/video/hero_mesh.mp4"></video>
+    <video class="overlay" id="hero-plain" muted playsinline preload="auto" poster="assets/video/hero_plain.webp" src="assets/video/hero_plain.mp4"></video>
+    <div class="divider" aria-hidden="true"></div>
+    <div class="wordmark" aria-hidden="true">Ego<span>REACH</span></div>
+    <span class="hero-tag left">Egocentric video</span>
+    <span class="hero-tag right">3D hand poses</span>
+  </div>
+</section>
+
+<header>
+  <div class="container">
+    <h1>EgoREACH: A Real-World Egocentric Dataset of Actions, Camera Trajectories, and 3D Hand Poses at Work</h1>
+
+    <div class="authors">
+      <span><a href="https://jkvision.net/" target="_blank" rel="noopener">Jikai Wang</a><sup>1,6*</sup></span>
+      <span>Tianrui Wang<sup>2*</sup></span>
+      <span>Justin Yue<sup>3</sup></span>
+      <span><a href="https://research.nvidia.com/person/bowen-wen" target="_blank" rel="noopener">Bowen Wen</a><sup>4</sup></span>
+      <span>Ziqian Wang<sup>5</sup></span>
+      <span>Kuan Fang<sup>2</sup></span>
+      <span>Hang Qiu<sup>3</sup></span>
+      <span>Xiaochen Liu<sup>6</sup></span>
+      <span><a href="https://yuxng.github.io" target="_blank" rel="noopener">Yu Xiang</a><sup>1</sup></span>
+    </div>
+    <div class="affils">
+      <span><sup>1</sup>The University of Texas at Dallas</span>
+      <span><sup>2</sup>Cornell University</span>
+      <span><sup>3</sup>University of California, Riverside</span>
+      <span><sup>4</sup>NVIDIA</span>
+      <span><sup>5</sup>Monta Vista High School</span>
+      <span><sup>6</sup>DeepReach AI</span>
+    </div>
+    <div class="note"><sup>*</sup>Equal contribution</div>
+
+    <div class="buttons">
+      <!-- TODO: arXiv URL once the paper is announced -->
+      <a class="btn pending" aria-disabled="true" title="Coming soon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg>Paper
+      </a>
+      <!-- TODO: GitHub URL of the StereoREACH code -->
+      <a class="btn pending" aria-disabled="true" title="Coming soon">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.36-3.88-1.36-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.42-2.69 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z"/></svg>Code
+      </a>
+      <!-- TODO: Hugging Face dataset URL -->
+      <a class="btn pending" aria-disabled="true" title="Coming soon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/><path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg>Dataset
+      </a>
+      <a class="btn" href="#bibtex">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 17h3l2-4V7H5v6h3zm8 0h3l2-4V7h-6v6h3z"/></svg>BibTeX
+      </a>
+    </div>
+  </div>
+</header>
+
+<section class="alt" id="abstract">
+  <div class="container text abstract">
+    <h2>Abstract</h2>
+    <p>Capturing diverse human manipulation skills in real-world environments is essential for advancing visual understanding and robot learning, yet obtaining accurate 3D motion annotations at scale remains challenging. We introduce EgoREACH<sup>&dagger;</sup>, a large-scale egocentric dataset capturing workers performing their everyday jobs, combining diverse real-world manipulation activities with spatially consistent camera trajectories, 3D hand poses, and time-aligned atomic-action descriptions. To generate these annotations at scale, we develop StereoREACH, an automatic pipeline that integrates stereo geometry, camera tracking, and inertial measurements to reconstruct camera and hand motion in a shared, gravity-aligned metric coordinate frame. We validate annotation accuracy against an independent multi-camera reference and demonstrate the use of EgoREACH for downstream learning. Downstream experiments show that EgoREACH improves egocentric hand pose estimation and makes pretrained robot policies more robust to unseen distractors in simulation. EgoREACH contains 433 hours of calibrated stereo video spanning 49,967 episodes, 37 workplace types, and 8 domains. We will release EgoREACH and StereoREACH to support research on human activity understanding, robot learning, and world modeling.</p>
+    <p class="footnote"><sup>&dagger;</sup>REACH refers to <b>R</b>eal-world <b>E</b>gocentric <b>A</b>ctions, <b>C</b>amera trajectories and <b>H</b>and poses.</p>
+  </div>
+</section>
+
+<section id="overview">
+  <div class="container">
+    <h2>Overview</h2>
+    <figure>
+      <div class="frame"><img src="assets/img/teaser.webp" alt="EgoREACH teaser: workplace examples, metric camera and hand motion, and atomic-action annotations" width="2000" height="961"></div>
+      <figcaption><b>Everyday work in EgoREACH.</b> Workplace examples, metric camera and hand motion, and atomic-action annotations.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="alt" id="dataset">
+  <div class="container">
+    <h2>The EgoREACH Dataset</h2>
+    <div class="cards">
+      <div class="card"><h3>Scale</h3><ul>
+        <li><b>433</b>hours</li><li><b>49,967</b>episodes</li><li><b>1,243</b>recordings</li><li><b>46.7M</b>stereo frame pairs</li></ul></div>
+      <div class="card"><h3>Where</h3><ul>
+        <li><b>8</b>domains</li><li><b>37</b>workplace types</li><li><b>198</b>scenes</li></ul></div>
+      <div class="card"><h3>What</h3><ul>
+        <li><b>9,809</b>tasks</li><li><b>3,703</b>task types</li><li><b>18</b>task categories</li></ul></div>
+      <div class="card"><h3>Who</h3><ul>
+        <li><b>50+</b>jobs</li><li><b>14</b>SOC major groups</li><li><b>33</b>cities in 3 countries</li></ul></div>
+    </div>
+    <figure>
+      <div class="frame"><img src="assets/img/dataset_stats.webp" alt="EgoREACH composition by domain, workplace type, task category, and job" width="2000" height="612" loading="lazy"></div>
+      <figcaption><b>EgoREACH composition and job-specific motion.</b> (a) Released hours by domain (inner ring) and workplace type (outer ring); (b) hours of the ten largest task categories; (c) wrist repetition by job.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section id="episodes">
+  <div class="container">
+    <h2>Episodes</h2>
+    <p class="text" style="text-align:center">Each episode comes with 3D hand poses, the camera trajectory and metric depth in one gravity-aligned metric frame, and time-aligned atomic-action descriptions.</p>
+    <div class="episode" id="episode">
+      <div class="panel main"><video data-role="scene" muted playsinline preload="none"></video><span class="ptag">3D scene</span></div>
+      <div class="panel"><video data-role="rgb" muted playsinline preload="none"></video></div>
+      <div class="panel"><video data-role="depth" muted playsinline preload="none"></video><span class="ptag">Metric depth</span></div>
+      <div class="lang-panel">
+        <div class="lang-head"><span class="lang-title">Atomic action</span><span class="lang-where" id="lang-where"></span></div>
+        <div class="lang-track" id="lang-track"><div class="lang-head-marker" id="lang-playhead"></div></div>
+        <p class="lang-text" id="lang-text">&nbsp;</p>
+      </div>
+    </div>
+    <div class="tabs" id="episode-picker" role="tablist" aria-label="Episodes"></div>
+  </div>
+</section>
+
+<section class="alt" id="pipeline">
+  <div class="container">
+    <h2>StereoREACH Annotation Pipeline</h2>
+    <figure>
+      <div class="frame pipeline-video">
+        <video class="lazy" data-src="assets/video/pipeline.mp4" poster="assets/video/pipeline.webp" muted loop playsinline preload="none"
+               aria-label="StereoREACH on one recording: input, hand branch, camera branch, graph optimization and output"></video>
+      </div>
+      <figcaption><b>StereoREACH: automatic annotation of metric camera and hand motion.</b> In the graph diagrams, circles denote variables and squares denote factors.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section id="robot">
+  <div class="container">
+    <h2>Robot Policy Learning from EgoREACH</h2>
+    <p class="text">We pretrain robot manipulation policies on human videos and fine-tune them on robot demonstrations. The policy follows the architecture and training recipe of VITRA: a PaliGemma-2 (3B) backbone with a diffusion-transformer action head that predicts the wrist poses and MANO joint angles of both hands. We compare a 60&nbsp;h subset of EgoREACH with EgoDex, using the same number of anchor frames (3.29M) and the same initialization, and also fine-tune the released VITRA-VLA-3B checkpoint, pretrained on about 1M episodes of human videos. Each model is fine-tuned on the same 100 teleoperated demonstrations per task and evaluated on six DexJoCo tasks, in the standard setting and with up to four unseen distractors. All three models perform comparably in the standard setting, but EgoREACH pretraining makes the policy more robust to unseen distractors: 38.3% average success, versus 30.5% for EgoDex and 29.6% for VITRA.</p>
+
+    <h3 class="sub">Same scene, three pretrained models</h3>
+    <div class="vla-row three" data-group="hammer3">
+      <div class="vla-clip"><video data-src="assets/video/vla_hammer3_vitra.mp4" poster="assets/video/vla_hammer3_vitra.webp" muted playsinline preload="none"></video><span class="ptag">VITRA</span><span class="ptag speed">4&times; speed</span></div>
+      <div class="vla-clip"><video data-src="assets/video/vla_hammer3_egodex.mp4" poster="assets/video/vla_hammer3_egodex.webp" muted playsinline preload="none"></video><span class="ptag">EgoDex</span><span class="ptag speed">4&times; speed</span></div>
+      <div class="vla-clip"><video data-src="assets/video/vla_hammer3_egoreach.mp4" poster="assets/video/vla_hammer3_egoreach.webp" muted playsinline preload="none"></video><span class="ptag">EgoREACH</span><span class="ptag speed">4&times; speed</span></div>
+    </div>
+    <p class="vla-cap"><b>Hammer with distractors.</b> A selected episode in which only the EgoREACH-pretrained policy succeeds. Over all 300 distractor episodes, hammer success is 34.0% (VITRA), 37.7% (EgoDex) and 62.3% (EgoREACH).</p>
+
+    <h3 class="sub">Six DexJoCo tasks, without and with distractors</h3>
+    <div class="tabs vla-tabs" id="vla-tabs" role="tablist" aria-label="DexJoCo tasks"></div>
+    <div class="vla-row two" data-group="task" id="vla-task">
+      <div class="vla-clip"><video data-src="assets/video/vla_microwave_standard.mp4" poster="assets/video/vla_microwave_standard.webp" muted playsinline preload="none"></video><span class="ptag">Standard</span><span class="ptag speed">4&times; speed</span></div>
+      <div class="vla-clip"><video data-src="assets/video/vla_microwave_distractors.mp4" poster="assets/video/vla_microwave_distractors.webp" muted playsinline preload="none"></video><span class="ptag">Distractors</span><span class="ptag speed">4&times; speed</span></div>
+    </div>
+    <p class="vla-cap" id="vla-instr"></p>
+
+    <div class="tablecard">
+      <table class="results">
+        <thead>
+          <tr class="group"><th></th><th colspan="3">Standard</th><th colspan="3">Distractors</th></tr>
+          <tr><th>Task</th><th>VITRA</th><th>EgoDex</th><th>EgoREACH</th><th>VITRA</th><th>EgoDex</th><th>EgoREACH</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Microwave</td><td>71.0</td><td class="best">75.0</td><td>71.0</td><td>51.0</td><td>40.7</td><td class="best">62.3</td></tr>
+          <tr><td>Hammer</td><td>78.0</td><td class="best">79.0</td><td>78.0</td><td>34.0</td><td>37.7</td><td class="best">62.3</td></tr>
+          <tr><td>Water</td><td>86.0</td><td>83.0</td><td class="best">98.0</td><td>87.0</td><td>82.3</td><td class="best">92.0</td></tr>
+          <tr><td>Fold</td><td>48.0</td><td class="best">58.0</td><td>56.0</td><td>2.3</td><td class="best">19.7</td><td>10.0</td></tr>
+          <tr><td>Pick</td><td class="best">66.0</td><td>63.0</td><td>65.0</td><td class="best">2.7</td><td>0.3</td><td>0.0</td></tr>
+          <tr><td>Assembly</td><td>3.0</td><td>2.0</td><td class="best">9.0</td><td>0.3</td><td>2.3</td><td class="best">3.3</td></tr>
+          <tr class="mean"><td>Mean</td><td>58.7</td><td>60.0</td><td class="best">62.8</td><td>29.6</td><td>30.5</td><td class="best">38.3</td></tr>
+        </tbody>
+      </table>
+      <p class="cap"><b>Success rate (%) after fine-tuning on 100 robot demonstrations per task.</b> Standard: DexJoCo setting, 100 episodes. Distractors: up to four unseen distractors, the same 100 initial states as Standard, each with three independent distractor placements (300 episodes). EgoDex and EgoREACH share the initialization and recipe; VITRA is the released VITRA-VLA-3B checkpoint, pretrained on about 1M episodes. Bold marks the best model for each task within each condition.</p>
+    </div>
+  </div>
+</section>
+
+<section class="alt" id="bibtex">
+  <div class="container text">
+    <h2>BibTeX</h2>
+    <div class="bibtex">
+      <button class="copy-btn" id="copy-bibtex" type="button">Copy</button>
+      <!-- TODO: add eprint/arXiv id once announced -->
+<pre id="bibtex-code">@article{wang2026egoreach,
+  title   = {EgoREACH: A Real-World Egocentric Dataset of Actions, Camera Trajectories, and 3D Hand Poses at Work},
+  author  = {Wang, Jikai and Wang, Tianrui and Yue, Justin and Wen, Bowen and Wang, Ziqian and Fang, Kuan and Qiu, Hang and Liu, Xiaochen and Xiang, Yu},
+  journal = {arXiv preprint},
+  year    = {2026}
+}</pre>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">Intelligent Robotics and Vision Lab, The University of Texas at Dallas</div>
+</footer>
+
+<script src="assets/js/main.js?v=20261208b"></script>
+</body>
+</html>
