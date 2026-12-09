@@ -69,8 +69,8 @@ h1 { margin: 0 auto; max-width: 900px; font-size: clamp(28px, 4vw, 42px); line-h
 }
 .btn:hover { text-decoration: none; opacity: 0.85; }
 .btn svg { width: 16px; height: 16px; }
-.btn.pending { opacity: 0.45; cursor: default; }
-.btn.pending:hover { opacity: 0.45; }
+.btn.pending { cursor: default; }
+.btn.pending:hover { opacity: 1; }
 
 /* sections */
 section { padding: 40px 0; }
