@@ -83,8 +83,7 @@
     <div class="note"><sup>*</sup>Equal contribution</div>
 
     <div class="buttons">
-      <!-- TODO: arXiv URL once the paper is announced -->
-      <a class="btn pending" aria-disabled="true" title="Coming soon">
+      <a class="btn" href="https://arxiv.org/abs/2612.17667" target="_blank" rel="noopener">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg>Paper
       </a>
       <a class="btn" href="https://github.com/IRVLUTD/egoreach-toolkit" target="_blank" rel="noopener">
@@ -104,7 +103,7 @@
 <section class="alt" id="abstract">
   <div class="container text abstract">
     <h2>Abstract</h2>
-    <p>Capturing diverse human manipulation skills in real-world environments is essential for advancing visual understanding and robot learning, yet obtaining accurate 3D motion annotations at scale remains challenging. We introduce EgoREACH<sup>&dagger;</sup>, a large-scale egocentric dataset capturing workers performing their everyday jobs, combining diverse real-world manipulation activities with spatially consistent camera trajectories, 3D hand poses, and time-aligned atomic-action descriptions. To generate these annotations at scale, we develop StereoREACH, an automatic pipeline that integrates stereo geometry, camera tracking, and inertial measurements to reconstruct camera and hand motion in a shared, gravity-aligned metric coordinate frame. We validate annotation accuracy against an independent multi-camera reference and demonstrate the use of EgoREACH for downstream learning. Downstream experiments show that EgoREACH improves egocentric hand pose estimation and makes pretrained robot policies more robust to unseen distractors in simulation. EgoREACH contains 433 hours of calibrated stereo video spanning 49,967 episodes, 37 workplace types, and 8 domains. We will release EgoREACH and StereoREACH to support research on human activity understanding, robot learning, and world modeling.</p>
+    <p>Capturing diverse human manipulation skills in real-world environments is essential for advancing visual understanding and robot learning, yet obtaining accurate 3D motion annotations at scale remains challenging. We introduce EgoREACH<sup>&dagger;</sup>, a large-scale egocentric dataset capturing workers performing their everyday jobs, combining diverse real-world manipulation activities with spatially consistent camera trajectories, 3D hand poses, and time-aligned atomic-action descriptions. To generate these annotations at scale, we develop StereoREACH, an automatic pipeline that integrates stereo geometry, camera tracking, and inertial measurements to reconstruct camera and hand motion in a shared, gravity-aligned metric coordinate frame. We validate annotation accuracy against an independent multi-camera reference and demonstrate the use of EgoREACH for downstream learning. Downstream experiments show that EgoREACH improves egocentric hand pose estimation and makes pretrained robot policies more robust to unseen distractors in simulation. EgoREACH contains 433 hours of calibrated stereo video spanning 49,967 episodes, 37 workplace types, and 8 domains. To support research on human activity understanding, robot learning, and world modeling, we release EgoREACH and StereoREACH at <a href="https://irvlutd.github.io/EgoREACH/">https://irvlutd.github.io/EgoREACH/</a>.</p>
     <p class="footnote"><sup>&dagger;</sup>REACH refers to <b>R</b>eal-world <b>E</b>gocentric <b>A</b>ctions, <b>C</b>amera trajectories and <b>H</b>and poses.</p>
   </div>
 </section>
@@ -255,11 +254,10 @@
     <h2>BibTeX</h2>
     <div class="bibtex">
       <button class="copy-btn" id="copy-bibtex" type="button">Copy</button>
-      <!-- TODO: add eprint/arXiv id once announced -->
 <pre id="bibtex-code">@article{wang2026egoreach,
   title   = {EgoREACH: A Real-World Egocentric Dataset of Actions, Camera Trajectories, and 3D Hand Poses at Work},
   author  = {Wang, Jikai and Wang, Tianrui and Yue, Justin and Wen, Bowen and Wang, Ziqian and Fang, Kuan and Qiu, Hang and Liu, Xiaochen and Xiang, Yu},
-  journal = {arXiv preprint},
+  journal = {arXiv preprint arXiv:2612.17667},
   year    = {2026}
 }</pre>
     </div>
